@@ -230,6 +230,8 @@ const CHANGELOG = [
 export default function AboutPage({ appCount, versionCount, generatedAt }: AboutProps) {
   return (
     <div className="about-page">
+      <h1 className="page-heading">About</h1>
+
       <Card>
         <div className="about-modal__body">
           <img

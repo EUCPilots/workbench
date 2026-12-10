@@ -40,8 +40,13 @@ export default function KeyboardShortcutsModal({
   return (
     <Dialog open={open} onOpenChange={(_e, data) => { if (!data.open) onClose(); }}>
       <DialogSurface
+        className={welcome ? 'welcome-dialog__surface' : undefined}
         backdrop={{ className: 'dialog-backdrop' }}
-        style={{ minWidth: 0, maxWidth: '740px', width: 'min(90vw, 740px)' }}
+        style={{
+          minWidth: 0,
+          maxWidth: welcome ? '640px' : '740px',
+          width: welcome ? 'min(90vw, 640px)' : 'min(90vw, 740px)',
+        }}
       >
         <DialogTitle
           action={

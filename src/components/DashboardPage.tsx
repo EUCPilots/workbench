@@ -462,6 +462,8 @@ export default function DashboardPage({ apps, totalVersionCount, onSelectApp, re
 
   return (
     <div className="dashboard-page">
+      <h1 className="page-heading">Dashboard</h1>
+
       {/* Update cadence — full width */}
       <Card>
         <CardHeader

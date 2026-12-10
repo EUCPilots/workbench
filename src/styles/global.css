@@ -1453,6 +1453,14 @@ body.search-open #root {
 /* =============================================
    Dashboard Page
    ============================================= */
+.page-heading {
+  margin: 0;
+  color: var(--colorNeutralForeground1);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
 .dashboard-page {
   flex: 1;
   overflow-y: auto;
@@ -2074,6 +2082,20 @@ body.search-open #root {
 
 .help-panel--overview {
   gap: 12px;
+}
+
+.welcome-dialog__surface .fui-DialogTitle {
+  padding-right: 40px;
+}
+
+.welcome-dialog__surface .fui-DialogTitle__action {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.welcome-dialog__surface .fui-DialogBody {
+  display: block;
 }
 
 .welcome-dialog__actions {

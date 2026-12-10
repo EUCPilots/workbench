@@ -68,7 +68,7 @@ export default function AppsPage({ base }: AppsPageProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
-  const [navExpanded, setNavExpanded] = useState(() => !window.matchMedia('(max-width: 1100px)').matches);
+  const [navExpanded, setNavExpanded] = useState(false);
   const [favourites, setFavourites] = useState<Set<string>>(() => {
     try {
       const saved = localStorage.getItem('favouriteApps');
