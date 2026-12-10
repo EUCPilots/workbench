@@ -78,7 +78,7 @@ interface BarChartProps {
   colorVar?: string;
 }
 
-const BarChart = memo(function BarChart({ data, maxItems = 15, colorVar = '--colorBrandBackground' }: BarChartProps) {
+const BarChart = memo(function BarChart({ data, maxItems = 15, colorVar = '--colorBrandBackgroundStatic' }: BarChartProps) {
   const rows = data.slice(0, maxItems);
   const max = rows[0]?.count ?? 1;
 
@@ -462,6 +462,8 @@ export default function DashboardPage({ apps, totalVersionCount, onSelectApp, re
 
   return (
     <div className="dashboard-page">
+      <h1 className="page-heading">Dashboard</h1>
+
       {/* Update cadence — full width */}
       <Card>
         <CardHeader
@@ -501,7 +503,7 @@ export default function DashboardPage({ apps, totalVersionCount, onSelectApp, re
             header={<Text weight="semibold">Architecture</Text>}
             description={<Text size={200}>Version entries by CPU architecture</Text>}
           />
-          <BarChart data={archData} colorVar="--colorBrandBackground" />
+          <BarChart data={archData} colorVar="--colorBrandBackgroundStatic" />
         </Card>
 
         <Card>
@@ -509,7 +511,7 @@ export default function DashboardPage({ apps, totalVersionCount, onSelectApp, re
             header={<Text weight="semibold">File type</Text>}
             description={<Text size={200}>Version entries by installer format</Text>}
           />
-          <BarChart data={typeData} maxItems={10} colorVar="--colorBrandBackgroundPressed" />
+          <BarChart data={typeData} maxItems={10} colorVar="--colorBrandBackground4Static" />
         </Card>
       </div>
 

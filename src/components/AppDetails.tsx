@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
 import {
   Button,
   Checkbox,
@@ -8,6 +8,8 @@ import {
   MenuTrigger,
   MenuPopover,
   MenuList,
+  MenuItem,
+  MenuItemLink,
   MenuItemCheckbox,
   Popover,
   PopoverTrigger,
@@ -16,12 +18,14 @@ import {
 import {
   ArrowLeftRegular,
   CopyRegular,
+  InfoRegular,
   RssRegular,
   BoxRegular,
   CheckmarkRegular,
   ArrowSortUpRegular,
   ArrowSortDownRegular,
   ArrowSortRegular,
+  MoreHorizontalRegular,
 } from '@fluentui/react-icons';
 import type { AppVersion, AppRecord } from '../lib/appData';
 
@@ -81,43 +85,11 @@ function WinGetPackages({ mapping }: { mapping: NonNullable<AppRecord['winget']>
   );
 }
 
-function WinGetFlyout({ displayName, mapping }: { displayName: string; mapping: NonNullable<AppRecord['winget']> }) {
-  const count = mapping.packages.length;
-  return (
-    <Popover withArrow trapFocus positioning="below">
-      <PopoverTrigger disableButtonEnhancement>
-        <button
-          className="winget-trigger-btn"
-          title={`WinGet packages for ${displayName}`}
-          aria-label={`WinGet packages for ${displayName}${count > 0 ? ` (${count})` : ''}`}
-        >
-          <BoxRegular aria-hidden="true" style={{ width: 13, height: 13 }} />
-          <span className="winget-trigger-btn__label">
-            WinGet{count > 0 ? ` (${count})` : ''}
-          </span>
-        </button>
-      </PopoverTrigger>
-      <PopoverSurface className="winget-flyout" aria-labelledby="winget-packages-title">
-        <WinGetPackages mapping={mapping} />
-      </PopoverSurface>
-    </Popover>
-  );
-}
-
 const DROPDOWN_FILTER_COLS = new Set([
   'Release', 'Channel', 'ImageType', 'InstallerType', 'Stream',
   'Type', 'Architecture', 'Platform', 'BundleType', 'LTS', 'Edition',
   'Ring', 'Language', 'Throttle', 'Track', 'Product'
 ]);
-
-function getFileType(v: AppVersion): string {
-  if (v.Type && typeof v.Type === 'string' && v.Type.trim()) return v.Type.trim();
-  if (v.URI) {
-    const ext = v.URI.split('?')[0].split('.').pop();
-    if (ext) return ext.toLowerCase();
-  }
-  return 'unknown';
-}
 
 function exportToCSV(rows: AppVersion[], filename: string) {
   const allKeys = Array.from(new Set(rows.flatMap((r) => Object.keys(r))));
@@ -154,23 +126,20 @@ function formatDate(iso: string | null): string | null {
   }
 }
 
-function loadSavedFilters(name: string): { archs: Set<string>; types: Set<string> } | null {
+function loadSavedArchitectures(name: string): Set<string> | null {
   try {
     const raw = localStorage.getItem(`columnFilters__${name}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return { archs: new Set(parsed.archs), types: new Set(parsed.types) };
+    return new Set(parsed.archs);
   } catch {
     return null;
   }
 }
 
-function saveFilters(name: string, archs: Set<string>, types: Set<string>) {
+function saveArchitectures(name: string, archs: Set<string>) {
   try {
-    localStorage.setItem(`columnFilters__${name}`, JSON.stringify({
-      archs: Array.from(archs),
-      types: Array.from(types),
-    }));
+    localStorage.setItem(`columnFilters__${name}`, JSON.stringify({ archs: Array.from(archs) }));
   } catch { /* ignore */ }
 }
 
@@ -190,20 +159,56 @@ function saveHiddenColumns(name: string, hidden: Set<string>) {
 }
 
 function initArchitectures(name: string, archs: string[]): Set<string> {
-  const saved = loadSavedFilters(name);
-  if (saved) return new Set(archs.filter((a) => saved.archs.has(a)));
+  const saved = loadSavedArchitectures(name);
+  if (saved) return new Set(archs.filter((a) => saved.has(a)));
   return new Set(archs);
-}
-
-function initFileTypes(name: string, types: string[]): Set<string> {
-  const saved = loadSavedFilters(name);
-  if (saved) return new Set(types.filter((t) => saved.types.has(t)));
-  return new Set(types);
 }
 
 export default function AppDetails({ appName, displayName, link, versions, lastUpdated, winget, onBack, base }: AppDetailsProps) {
   const feedUrl = `${base}feeds/${appName}.xml`;
   const formattedUpdated = formatDate(lastUpdated);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const backRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
+  const titleMeasureRef = useRef<HTMLSpanElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const overflowButtonRef = useRef<HTMLButtonElement>(null);
+  const [headerOverflow, setHeaderOverflow] = useState(false);
+  const [titleTruncated, setTitleTruncated] = useState(false);
+  const [wingetTarget, setWingetTarget] = useState<HTMLElement | null>(null);
+  const [wingetOpen, setWingetOpen] = useState(false);
+  const [commandCopyError, setCommandCopyError] = useState(false);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    const title = titleRef.current;
+    const titleMeasure = titleMeasureRef.current;
+    const actions = actionsRef.current;
+    if (!header || !title || !titleMeasure || !actions) return;
+
+    const measure = () => {
+      const style = getComputedStyle(header);
+      const gap = parseFloat(style.columnGap) || 0;
+      const padding = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      const backWidth = backRef.current?.getBoundingClientRect().width ?? 0;
+      const titleWidth = titleMeasure.getBoundingClientRect().width;
+      const requiredWidth = padding + backWidth + titleWidth + actions.getBoundingClientRect().width
+        + gap * (backRef.current ? 2 : 1);
+      setHeaderOverflow(requiredWidth > header.clientWidth);
+      setTitleTruncated(titleWidth > title.clientWidth + 0.5);
+    };
+
+    const observer = new ResizeObserver(measure);
+    [header, title, titleMeasure, actions, backRef.current].forEach((element) => {
+      if (element) observer.observe(element);
+    });
+    measure();
+    return () => observer.disconnect();
+  }, [displayName, appName, link, formattedUpdated, winget, Boolean(onBack)]);
+
+  useEffect(() => {
+    setWingetOpen(false);
+  }, [headerOverflow, appName]);
 
   const architectures = useMemo(() => {
     const set = new Set<string>();
@@ -213,62 +218,40 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
     return Array.from(set).sort();
   }, [versions]);
 
-  const fileTypes = useMemo(() => {
-    const set = new Set<string>();
-    versions.forEach((v) => set.add(getFileType(v)));
-    return Array.from(set).sort();
-  }, [versions]);
-
   const [selectedArchitectures, setSelectedArchitectures] = useState<Set<string>>(
     () => initArchitectures(appName, architectures)
-  );
-  const [selectedFileTypes, setSelectedFileTypes] = useState<Set<string>>(
-    () => initFileTypes(appName, fileTypes)
   );
 
   useEffect(() => {
     setSelectedArchitectures(initArchitectures(appName, architectures));
-    setSelectedFileTypes(initFileTypes(appName, fileTypes));
     setHiddenColumns(loadHiddenColumns(appName));
     setColumnSearch({});
-  }, [appName, architectures, fileTypes]);
+    setCopiedCmd(false);
+    setCommandCopyError(false);
+  }, [appName, architectures]);
 
   const filteredVersions = useMemo(() => {
     return versions.filter((v) => {
       const arch = v.Architecture ?? '';
-      const ft = getFileType(v);
       const archMatch = architectures.length === 0 || selectedArchitectures.has(arch) || (!arch && selectedArchitectures.size === 0);
-      const ftMatch = fileTypes.length === 0 || selectedFileTypes.has(ft);
-      return archMatch && ftMatch;
+      return archMatch;
     });
-  }, [versions, selectedArchitectures, selectedFileTypes, architectures, fileTypes]);
+  }, [versions, selectedArchitectures, architectures]);
 
   function toggleArch(arch: string) {
     setSelectedArchitectures((prev) => {
       const next = new Set(prev);
       if (next.has(arch)) next.delete(arch);
       else next.add(arch);
-      saveFilters(appName, next, selectedFileTypes);
-      return next;
-    });
-  }
-
-  function toggleFileType(ft: string) {
-    setSelectedFileTypes((prev) => {
-      const next = new Set(prev);
-      if (next.has(ft)) next.delete(ft);
-      else next.add(ft);
-      saveFilters(appName, selectedArchitectures, next);
+      saveArchitectures(appName, next);
       return next;
     });
   }
 
   function clearFilters() {
     const archs = new Set(architectures);
-    const types = new Set(fileTypes);
     setSelectedArchitectures(archs);
-    setSelectedFileTypes(types);
-    saveFilters(appName, archs, types);
+    saveArchitectures(appName, archs);
   }
 
   const columns = useMemo(() => {
@@ -376,13 +359,18 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
     copyErrorTimer.current = setTimeout(() => setCopyError(false), 2500);
   }
 
-  function copyEvergreenCommand() {
+  async function copyEvergreenCommand() {
     const cmd = `Get-EvergreenApp -Name ${appName}`;
-    navigator.clipboard.writeText(cmd).then(() => {
+    try {
+      await navigator.clipboard.writeText(cmd);
+      setCommandCopyError(false);
       setCopiedCmd(true);
       if (copiedCmdTimer.current) clearTimeout(copiedCmdTimer.current);
       copiedCmdTimer.current = setTimeout(() => setCopiedCmd(false), 1500);
-    }).catch(showCopyError);
+    } catch {
+      setCopiedCmd(false);
+      setCommandCopyError(true);
+    }
   }
 
   function copyRowUri(uri: string, rowKey: string) {
@@ -395,60 +383,146 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
 
   return (
     <div className="details-panel">
-      <div className="details-panel__header">
+      <div className="details-panel__header" ref={headerRef}>
         {onBack && (
-          <Button
-            appearance="subtle"
-            icon={<ArrowLeftRegular />}
-            onClick={onBack}
-            aria-label="Back to app list"
-          />
+          <div ref={backRef}>
+            <Button
+              appearance="subtle"
+              icon={<ArrowLeftRegular />}
+              onClick={onBack}
+              aria-label="Back to app list"
+            />
+          </div>
         )}
-        <span className="details-panel__title">{displayName}</span>
-        <button
-          className={`ps-copy-btn${copiedCmd ? ' ps-copy-btn--copied' : ''}`}
-          onClick={copyEvergreenCommand}
-          title={`Copy: Get-EvergreenApp -Name ${appName}`}
-          aria-label="Copy Evergreen PowerShell command"
+        <div className="details-panel__title" ref={titleRef}>
+          <span className="details-panel__title-measure" ref={titleMeasureRef} aria-hidden="true">{displayName}</span>
+          {titleTruncated ? (
+            <Popover withArrow openOnHover positioning="below-start">
+              <PopoverTrigger disableButtonEnhancement>
+                <button className="details-panel__title-text details-panel__title-button" aria-label={`${displayName} (show full name)`}>
+                  {displayName}
+                </button>
+              </PopoverTrigger>
+              <PopoverSurface className="details-panel__title-popover">{displayName}</PopoverSurface>
+            </Popover>
+          ) : (
+            <span className="details-panel__title-text">{displayName}</span>
+          )}
+        </div>
+        <div
+          ref={actionsRef}
+          className={`details-panel__actions${headerOverflow ? ' details-panel__actions--measuring' : ''}`}
+          inert={headerOverflow}
+          aria-hidden={headerOverflow || undefined}
         >
-          <CopyRegular aria-hidden="true" className="ps-copy-btn__icon" style={{ width: 13, height: 13 }} />
-          <code className="ps-copy-btn__label">
-            {copiedCmd ? 'Copied!' : `Get-EvergreenApp -Name ${appName}`}
-          </code>
-        </button>
-        {formattedUpdated && (
-          <span className="details-panel__updated">Updated {formattedUpdated}</span>
-        )}
-        <a
-          className="feed-subscribe-btn"
-          href={feedUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={`RSS feed for ${displayName}`}
-          aria-label={`RSS feed for ${displayName}`}
-        >
-          <RssRegular aria-hidden="true" style={{ width: 13, height: 13 }} />
-          <span className="feed-subscribe-btn__label">RSS</span>
-        </a>
-        {link && (
+          <button
+            className={`ps-copy-btn${copiedCmd ? ' ps-copy-btn--copied' : ''}`}
+            onClick={copyEvergreenCommand}
+            title={`Copy: Get-EvergreenApp -Name ${appName}`}
+            aria-label="Copy Evergreen PowerShell command"
+          >
+            <CopyRegular aria-hidden="true" className="ps-copy-btn__icon" style={{ width: 13, height: 13 }} />
+            <code className="ps-copy-btn__label">
+              <span className={copiedCmd ? 'ps-copy-btn__original--hidden' : undefined}>{`Get-EvergreenApp -Name ${appName}`}</span>
+              {copiedCmd && <span className="ps-copy-btn__feedback">Copied!</span>}
+            </code>
+          </button>
+          {formattedUpdated && (
+            <span className="details-panel__updated">Updated {formattedUpdated}</span>
+          )}
           <a
-            className="details-panel__about-btn"
-            href={link}
+            className="feed-subscribe-btn"
+            href={feedUrl}
             target="_blank"
             rel="noopener noreferrer"
-            title={`About ${displayName}`}
-            aria-label={`About ${displayName}`}
+            title={`RSS feed for ${displayName}`}
+            aria-label={`RSS feed for ${displayName}`}
           >
-            About App
+            <RssRegular aria-hidden="true" style={{ width: 13, height: 13 }} />
+            <span className="feed-subscribe-btn__label">RSS</span>
           </a>
+          {link && (
+            <a
+              className="details-panel__about-btn"
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`About ${displayName}`}
+              aria-label={`About ${displayName}`}
+            >
+              <InfoRegular aria-hidden="true" style={{ width: 13, height: 13 }} />
+              About App
+            </a>
+          )}
+          {winget && (
+            <button
+              className="winget-trigger-btn"
+              title={`WinGet packages for ${displayName}`}
+              aria-label={`WinGet packages for ${displayName}${winget.packages.length > 0 ? ` (${winget.packages.length})` : ''}`}
+              aria-haspopup="dialog"
+              aria-expanded={wingetOpen && !headerOverflow}
+              onClick={(event) => {
+                setWingetTarget(event.currentTarget);
+                setWingetOpen((open) => !open);
+              }}
+            >
+              <BoxRegular aria-hidden="true" style={{ width: 13, height: 13 }} />
+              <span className="winget-trigger-btn__label">
+                WinGet{winget.packages.length > 0 ? ` (${winget.packages.length})` : ''}
+              </span>
+            </button>
+          )}
+        </div>
+        {headerOverflow && (
+          <Menu positioning="below-end">
+            <MenuTrigger disableButtonEnhancement>
+              <Button ref={overflowButtonRef} appearance="subtle" icon={<MoreHorizontalRegular />} aria-label="More app options" />
+            </MenuTrigger>
+            <MenuPopover>
+              {formattedUpdated && <div className="details-panel__menu-metadata">Updated {formattedUpdated}</div>}
+              <MenuList>
+                <MenuItem icon={<CopyRegular />} onClick={copyEvergreenCommand}>Copy Get-EvergreenApp</MenuItem>
+                <MenuItemLink icon={<RssRegular />} href={feedUrl} target="_blank" rel="noopener noreferrer">RSS feed</MenuItemLink>
+                {link && <MenuItemLink icon={<InfoRegular />} href={link} target="_blank" rel="noopener noreferrer">About app</MenuItemLink>}
+                {winget && (
+                  <MenuItem icon={<BoxRegular />} onClick={() => {
+                    setWingetTarget(overflowButtonRef.current);
+                    setWingetOpen(true);
+                  }}>
+                    WinGet packages{winget.packages.length > 0 ? ` (${winget.packages.length})` : ''}
+                  </MenuItem>
+                )}
+              </MenuList>
+            </MenuPopover>
+          </Menu>
         )}
-        {winget && <WinGetFlyout displayName={displayName} mapping={winget} />}
+        {winget && (
+          <Popover withArrow trapFocus open={wingetOpen} onOpenChange={(event, data) => {
+            setWingetOpen(data.open);
+            if (!data.open && 'key' in event && event.key === 'Escape') {
+              requestAnimationFrame(() => wingetTarget?.focus());
+            }
+          }}
+            positioning={{ target: wingetTarget, position: 'below', align: 'end' }}>
+            <PopoverSurface className="winget-flyout" aria-labelledby="winget-packages-title">
+              <WinGetPackages mapping={winget} />
+            </PopoverSurface>
+          </Popover>
+        )}
       </div>
 
       <div className="details-panel__body">
+        {headerOverflow && copiedCmd && (
+          <div className="copy-success-notice" role="status">Get-EvergreenApp command copied.</div>
+        )}
+        {commandCopyError && (
+          <div className="copy-error-notice" role="alert">
+            Could not copy the command. Select and copy: <code>{`Get-EvergreenApp -Name ${appName}`}</code>
+          </div>
+        )}
         {/* Filters */}
-        <div className="filter-section">
-          {architectures.length > 0 && (
+        {architectures.length > 0 && (
+          <div className="filter-section">
             <div className="filter-group">
               <span className="filter-group__label">Architecture</span>
               <div className="filter-group__options">
@@ -462,24 +536,8 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
                 ))}
               </div>
             </div>
-          )}
-
-          {fileTypes.length > 0 && (
-            <div className="filter-group">
-              <span className="filter-group__label">Type</span>
-              <div className="filter-group__options">
-                {fileTypes.map((ft) => (
-                  <Checkbox
-                    key={ft}
-                    label={ft}
-                    checked={selectedFileTypes.has(ft)}
-                    onChange={() => toggleFileType(ft)}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {copyError && (
           <div className="copy-error-notice" role="alert">
@@ -498,9 +556,11 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
                 Clear search
               </Button>
             )}
-            <Button appearance="outline" size="small" onClick={clearFilters}>
-              Clear filters
-            </Button>
+            {architectures.length > 0 && (
+              <Button appearance="outline" size="small" onClick={clearFilters}>
+                Clear filters
+              </Button>
+            )}
 
             {/* Column visibility picker */}
             <Menu>
@@ -529,6 +589,7 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
 
             <Button
               appearance="primary"
+              className="brand-action"
               size="small"
               onClick={() => exportToCSV(sortedVersions, appName)}
             >

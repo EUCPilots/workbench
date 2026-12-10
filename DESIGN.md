@@ -1,376 +1,306 @@
 ---
 name: Evergreen Workbench
-description: Clean, modern admin dashboard for trusted application version tracking
+description: A compact, keyboard-first interface for trusted app version data
 colors:
-  primary: "#00766f"
-  primary-dark: "#006b63"
-  primary-pressed: "#005d57"
-  primary-light: "#d9f7f3"
-  primary-dark-light: "#0d2926"
-  neutral-bg-primary: "#ffffff"
-  neutral-bg-secondary: "#fafafa"
-  neutral-bg-tertiary: "#f0f0f0"
-  neutral-bg-hover: "#f5f5f5"
+  evergreen-shell: "#0f7b6c"
+  evergreen-shell-dark: "#0b3d36"
+  evergreen-foreground: "#005d57"
+  evergreen-foreground-dark: "#26b9a9"
+  evergreen-hover: "#0c6a5d"
+  evergreen-hover-dark: "#12554b"
+  evergreen-pressed: "#09594f"
+  evergreen-pressed-dark: "#17685b"
+  evergreen-tint: "#d9f7f3"
+  evergreen-tint-dark: "#011a18"
+  evergreen-portal-foreground: "#00766f"
+  evergreen-portal-foreground-dark: "#4db8ad"
+  evergreen-portal-tint-dark: "#0d2926"
+  neutral-surface: "#ffffff"
+  neutral-surface-secondary: "#fafafa"
+  neutral-surface-tertiary: "#f5f5f5"
   neutral-stroke: "#e0e0e0"
-  neutral-fg-primary: "#242424"
-  neutral-fg-secondary: "#424242"
-  neutral-fg-tertiary: "#616161"
-  neutral-fg-on-brand: "#ffffff"
-  accent-rss: "#C55A11"
-  accent-rss-bg: "#FDF0E8"
+  neutral-foreground: "#242424"
+  neutral-foreground-secondary: "#424242"
+  neutral-foreground-tertiary: "#616161"
+  neutral-on-brand: "#ffffff"
+  neutral-surface-dark: "#292929"
+  neutral-surface-secondary-dark: "#1f1f1f"
+  neutral-surface-tertiary-dark: "#141414"
+  neutral-stroke-dark: "#525252"
+  neutral-foreground-dark: "#ffffff"
+  neutral-foreground-secondary-dark: "#d6d6d6"
+  neutral-foreground-tertiary-dark: "#adadad"
+  neutral-portal-surface-dark: "#1f1f1f"
+  neutral-portal-surface-secondary-dark: "#292929"
+  neutral-portal-surface-tertiary: "#f0f0f0"
+  neutral-portal-surface-tertiary-dark: "#333333"
+  neutral-portal-stroke-dark: "#383838"
+  rss-amber: "#C55A11"
+  rss-amber-light: "#FDF0E8"
+  rss-amber-dark: "#E07A3A"
 typography:
-  base:
-    fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-  mono:
-    fontFamily: "'Cascadia Code', 'Menlo', Consolas, 'DejaVu Sans Mono', monospace"
-  display:
-    fontSize: "20px"
-    fontWeight: 600
-    lineHeight: 1.2
-  headline:
+  title:
+    fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
     fontSize: "16px"
     fontWeight: 600
-    lineHeight: 1.25
+    lineHeight: "22px"
+  headline:
+    fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: "26px"
   body:
+    fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: "20px"
   label:
+    fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
     fontSize: "12px"
-    fontWeight: 500
-    lineHeight: 1.4
+    fontWeight: 600
+    lineHeight: "16px"
+  caption-small:
+    fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
+    fontSize: "10px"
+    fontWeight: 400
+    lineHeight: "14px"
+  mono:
+    fontFamily: "'Cascadia Code', 'Cascadia Mono', ui-monospace, Consolas, monospace"
 rounded:
-  xs: "2px"
-  sm: "4px"
-  md: "6px"
-  lg: "8px"
+  small: "2px"
+  medium: "4px"
+  large: "8px"
+  xlarge: "8px"
   circular: "9999px"
 spacing:
   xs: "4px"
-  sm: "8px"
-  md: "12px"
-  lg: "16px"
+  s: "8px"
+  m: "12px"
+  l: "16px"
   xl: "20px"
-motion:
-  fast: "150ms"
-  normal: "200ms"
-  slow: "400ms"
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.neutral-fg-on-brand}"
-    rounded: "{rounded.sm}"
-    padding: "8px 12px"
-  button-subtle:
-    backgroundColor: "transparent"
-    textColor: "{colors.primary}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.evergreen-shell}"
+    textColor: "{colors.neutral-on-brand}"
+    rounded: "{rounded.medium}"
     padding: "8px 12px"
   input-base:
-    backgroundColor: "{colors.neutral-bg-primary}"
-    textColor: "{colors.neutral-fg-primary}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.neutral-surface}"
+    textColor: "{colors.neutral-foreground}"
+    rounded: "{rounded.medium}"
     padding: "8px 12px"
+  app-list-active:
+    backgroundColor: "{colors.evergreen-shell}"
+    textColor: "{colors.neutral-on-brand}"
+    rounded: "{rounded.large}"
+    padding: "7px 12px 7px 16px"
 ---
 
 # Design System: Evergreen Workbench
 
 ## Overview
 
-**Creative North Star: "The Control Room"**
+**Creative North Star: "Evergreen Workbench"**
 
-The Evergreen Workbench is a clean, modern admin dashboard designed for IT professionals who need to trust, find, and act on application version data quickly. The visual system prioritizes clarity and confidence: a neutral, minimal foundation that stays out of the way, paired with the Evergreen green as a vibrant, forward-facing signature color that commands attention for critical actions and brand presence. Every element is purposeful; nothing is decorative. The interface feels contemporary and professional—familiar enough for admins to navigate intuitively, distinctive enough to feel like a premium tool in their workflow.
+Evergreen Workbench is an operations tool for finding, checking, and acting on
+application version data. Its visual language is compact and purposeful: a
+branded header and precise navigation frame neutral work surfaces, keeping the
+catalog and version history easy to scan. Fluent UI provides the control
+patterns; the Evergreen palette identifies the current location and important
+actions.
 
 **Key Characteristics:**
-- **Neutral foundation** with high contrast for readability in both light and dark contexts
-- **Vibrant green accent** used strategically on primary actions, navigation, and brand touchpoints
-- **Generous whitespace and rhythm** that balances density with breathability
-- **Accessible by default** with keyboard-first navigation and high contrast ratios
-- **Flat, contemporary form language** with minimal shadows (used only for elevation on mobile)
-- **Fluent UI component library** as the structural baseline, customized for Evergreen brand
+
+- Neutral data surfaces with Evergreen color reserved for brand and state.
+- A persistent navigation, application-list, and detail layout on wide screens.
+- Compact typography and table rows suited to frequent reference work.
+- Light and dark themes with separate resolved Fluent UI palettes.
+- Small-radius controls, clear dividers, and selective elevation.
+- Keyboard access and reduced-motion behavior are part of the interface.
 
 ## Colors
 
-The palette divides into three roles: a vibrant signature green for brand and actions, a neutral grayscale for structure and text, and an accent orange-brown for RSS/feed indicators.
+The palette pairs Evergreen teal with quiet neutral surfaces; a separate
+terracotta accent identifies RSS actions.
 
-### Primary (Evergreen Green)
+### Primary
 
-- **Evergreen Vibrant** (#00766f): The signature brand color. Used on primary buttons, active navigation states, hover effects, the top navigation bar background, and any element requiring maximum visual emphasis. Its vibrant character defines the brand presence and commands trust while preserving WCAG color contrast for text on light surfaces.
-- **Evergreen Dark** (#006b63): Hover state for primary buttons and pressed navigation items. Slightly deeper, maintaining the forward-facing energy.
-- **Evergreen Pressed** (#005d57): Pressed/active state for buttons and toggles. The deepest variant, establishing clear state feedback.
-- **Evergreen Light** (#d9f7f3): Very light tint used as secondary background or badge fills. Provides visual hierarchy without competing with text.
-- **Evergreen Dark Light** (#0d2926): The light-mode dark variant of the light tint. Used in dark theme backgrounds.
+- **Evergreen Teal** (`#0f7b6c` light, `#0b3d36` dark): Shell and filled
+  selected states. Hover and pressed colors are `#0c6a5d` / `#09594f` in light
+  mode and `#12554b` / `#17685b` in dark mode.
+- **Evergreen Foreground** (`#005d57` light, `#26b9a9` dark): Fluent UI
+  foreground accent for links, icons, and emphasis on neutral surfaces.
+- **Evergreen Tint** (`#d9f7f3` light, `#011a18` dark): Low-emphasis
+  selection and highlight surfaces.
+
+### Tertiary
+
+- **RSS Amber** (`#C55A11` light, `#E07A3A` dark): Reserved for feed-specific
+  actions and indicators. The light tint is `#FDF0E8`.
 
 ### Neutral
 
-- **White Prime** (#ffffff): Primary background for light mode. Default surface for all content areas.
-- **Cool Gray 50** (#fafafa): Secondary background in light mode. Used for sidebar, tab navigation, and subtle container differentiation.
-- **Cool Gray 100** (#f0f0f0): Tertiary background or disabled states.
-- **Cool Gray 150** (#f5f5f5): Hover state for neutral surfaces; subtle interactive feedback.
-- **Cool Gray 300** (#e0e0e0): Border stroke color; dividers between sections and table cells.
-- **Charcoal 900** (#242424): Primary text color in light mode. High contrast on white backgrounds.
-- **Charcoal 700** (#424242): Secondary text; labels and helper copy.
-- **Charcoal 600** (#616161): Tertiary text; disabled states and deemphasized copy.
-- **White** (#ffffff): Text on brand. Used exclusively on green backgrounds for maximum contrast.
+- **Primary surface:** `#ffffff` light and `#292929` in Fluent UI dark theme.
+- **Secondary surface:** `#fafafa` light and `#1f1f1f` in Fluent UI dark theme.
+- **Tertiary surface:** `#f5f5f5` light and `#141414` in Fluent UI dark theme.
+- **Text:** `#242424`, `#424242`, and `#616161` in light mode; `#ffffff`,
+  `#d6d6d6`, and `#adadad` in dark mode.
+- **Dividers:** `#e0e0e0` light and `#525252` in Fluent UI dark theme.
 
-### Dark Mode Adaptations
-
-All neutral backgrounds shift to dark grays with inverted contrast:
-- Background 1 becomes #1f1f1f (near-black)
-- Background 2 becomes #292929
-- Foreground flips to white (#ffffff)
-- Green slightly lightens to #4db8ad for readability on dark backgrounds
-- All other rules scale proportionally to maintain contrast and hierarchy
+The app also defines root-level fallback colors for the page shell and portal
+content. Those differ from some FluentProvider-resolved values: for example,
+the fallback tertiary surfaces are `#f0f0f0` / `#333333`, and the fallback
+dark stroke is `#383838`. Use FluentProvider tokens for in-app components and
+the root fallbacks only where content renders outside the provider.
 
 ### Named Rules
 
-**The Green Discipline Rule.** The Evergreen green is a signature color—used on ≤15% of most screens. Its rarity and vibrance make primary actions unmistakable and brand presence immediate. Overuse dilutes impact; restraint earns recognition.
+**The Neutral Work Surface Rule.** Keep catalog, filters, and version history
+on neutral surfaces; use Evergreen color to show brand, selection, and action.
 
-**The Neutral Majority Rule.** 80%+ of screens are neutral (white, gray, text). This restraint makes the green pop and keeps the interface professional and focused on content, not decoration.
+**The Active State Rule.** Make the current app or navigation location clear
+with a filled or underlined Evergreen state, not color alone.
 
 ## Typography
 
-**Font Stack:** `'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif`
+**Interface Font:** `'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif`
 
-**Monospace / Fixed-Width Stack:** `'Cascadia Code', 'Menlo', Consolas, 'DejaVu Sans Mono', monospace`
+**Monospace Font:** `'Cascadia Code', 'Cascadia Mono', ui-monospace, Consolas, monospace`
 
-Segoe UI is the system default on Windows and macOS; fallbacks ensure consistency across platforms. For code, URIs, command-like values, and other fixed-width content, use the monospace stack above, preferring `Cascadia Code` on Windows and `Menlo` on macOS. All type is sans-serif for clarity and contemporary feel, while monospace is reserved for technical values that benefit from aligned spacing.
-
-**Character:** Direct, efficient, professional. No decorative serif; no playful flourishes. Type serves the content and the admin's task, not self-expression.
+**Character:** System sans-serif keeps labels and data familiar across
+platforms. Monospace is reserved for PowerShell commands and technical values.
 
 ### Hierarchy
 
-- **Display** (600 weight, 20px, 1.2 line-height): Hero headlines; title bar headings. Used sparingly.
-- **Headline** (600 weight, 16px, 1.25 line-height): Section headers, modal titles, card titles. Clear visual breaks between sections.
-- **Body** (400 weight, 14px, 1.4 line-height): Main content, table cells, descriptions. Optimized for on-screen reading. Typical max line length is ~70 characters for dense tables, unconstrained in prose contexts.
-- **Label** (500 weight, 12px, 1.4 line-height): Form labels, badges, chips, filter toggles. Slightly heavier weight adds emphasis despite smaller size.
+- **Headline** (600, 20px, 26px line-height): Prominent help heading.
+- **Title** (600, 16px, 22px line-height): Application shell and section titles.
+- **Body** (400, 14px, 20px line-height): Default interface text and controls.
+- **Label** (usually 600, 12px, 16px line-height): Compact filter headings and
+  metadata labels. Table values also use this size at regular weight.
+- **Small caption** (400, 10px, 14px line-height): Compact chart axis labels.
 
 ### Named Rules
 
-**The 14px Body Rule.** Body text is always 14px in light mode, never smaller. Screen-based reading requires legibility; 12px body is reserved for labels and helper text only. This ensures comfortable reading at typical admin workstations.
-
-**The 600 Weight Rule.** Bold/heavy text is always 600 (semibold), never 700 (bold). The extra weight difference is subtle but modern; 600 reads as confident without aggression.
+**The Contextual Density Rule.** Use 14px for default interface text and 12px
+for dense data, compact controls, and metadata. Reserve 10px for compact chart
+axis labels.
 
 ## Layout
 
-### Grid & Container
+The wide-screen shell has three regions: a 56px icon rail (expandable to
+200px), a 320px application list, and a flexible detail area. At widths up to
+1100px, the primary navigation defaults to its compact rail. The application
+list narrows to 260px at 1024px and below.
+At that width, its recent-update filters move below their label to keep the
+buttons readable.
 
-The Workbench uses a flexible, two-column layout: a 320px left sidebar (or 300px on mobile) containing app navigation and search, and a variable-width main content area. No strict grid is imposed; CSS flexbox and CSS Grid are used contextually.
+At 767px and below, the navigation and application list become separate
+off-canvas panels, each up to 85vw wide. The navigation is capped at 280px and
+the app list at 300px. The header remains 48px high. Dashboard charts stack
+below 600px; the global-search overlay adjusts its top and side spacing below
+480px.
 
-### Spacing Rhythm
+Spacing uses a 4px base with named steps of 4, 8, 12, 16, and 20px. The
+application list uses compact rows; version-table rows are 44px tall. Main
+details use 16px padding on larger screens and 12px on mobile. Tables scroll
+horizontally when their columns exceed the available width.
 
-The spacing system follows a 4px base unit:
-
-- **xs** (4px): Inline spacing within components, icon-to-text gaps
-- **sm** (8px): Small gaps between related elements, internal padding on buttons and inputs
-- **md** (12px): Standard spacing between sections, form field margins
-- **lg** (16px): Major layout spacing, container padding, header/sidebar padding
-- **xl** (20px): Large gaps between distinct sections, modal top/bottom margins
-
-Example: `.app-header` uses `padding: 0 16px` (lg); `.app-list__item` uses `padding: 7px 12px 7px 16px` (mixed sm/md/lg); table cells use `padding: 12px 16px` (md/lg).
-
-### Responsive Behavior
-
-- **Desktop (>768px):** Two-column layout; sidebar 320px, main area flexible. Full navigation visible.
-- **Tablet/Mobile (<768px):** Sidebar collapses into a fixed overlay (300px, full height, -100% off-screen). Toggle button in header reveals/hides it. Main area takes full width when sidebar is closed.
-- **Tab Navigation:** Horizontal tab bar below header; scrollable on narrow screens. Tab text is single-line (no wrapping).
-
-### Density
-
-**Comfortable density with generous whitespace.** Cards, lists, and tables are neither cramped nor sparse. Row heights in tables are ~40px (12px padding top/bottom + text height); list items are ~44px. This balances information density with clickability and readability.
+The app detail header responds to the width of its pane. When its title and
+controls cannot fit together, the controls and updated date move into a
+single overflow menu. The title stays on one line; when truncated, it can
+be activated to reveal its full text.
 
 ## Elevation & Depth
 
-The Workbench is **flat by default**. Surfaces are layered tonally (backgrounds 1, 2, 3) rather than via shadow. Shadows are used only on mobile when the sidebar overlays the main content:
+Ordinary sections use tonal surfaces and dividers rather than shadows.
+Elevation is selective, not strictly mobile-only: mobile navigation drawers use
+the Fluent `shadow16` token, the onboarding panel uses `shadow4`, and global
+search uses `shadow64`. Fluent shadows adapt to the active theme; the portal
+uses matching light and dark fallbacks. Toasts retain their separate shadow.
+Drawer and dialog backdrops use the Fluent `colorBackgroundOverlay` token.
 
-- **Mobile Sidebar Shadow:** `2px 0 12px rgba(0, 0, 0, 0.2)`. A soft, ambient shadow indicates the sidebar is floating above the page.
-
-**No drop shadows on desktop elements.** Buttons, cards, and inputs rely on fill color, borders, and state changes (hover, focus, active) to communicate interactivity. This keeps the interface clean and modern.
-
-### Color Layering (Tonal Depth)
-
-- **Layer 1 (Primary Surface):** #ffffff (or #1f1f1f in dark mode). Main content area, modals, default state.
-- **Layer 2 (Secondary Surface):** #fafafa (or #292929). Sidebar, tab bar, secondary containers. Clearly distinct from Layer 1 but not visually heavy.
-- **Layer 3 (Tertiary Surface):** #f0f0f0 (or #333333). Disabled states, subtle dividers, inactive tabs.
-
-This three-level tonal hierarchy replaces shadow-based depth, keeping the interface flat and contemporary.
+Fast state transitions use 167ms. Desktop navigation and catalog widths change
+immediately; mobile drawers slide using transforms over 167–200ms.
+Reduced-motion preferences reduce animations and transitions across the UI.
 
 ## Shapes
 
-### Border Radius
-
-The radius system is intentionally minimal and modern:
-
-- **xs** (2px): Very subtle; scrollbar corners, minimal visual impact.
-- **sm** (4px): Buttons, inputs, chips, small interactive elements. The most common radius.
-- **md** (6px): Cards, larger containers, search boxes.
-- **lg** (8px): Modals, major containers, popovers.
-- **circular** (9999px): Toggle buttons (to make them fully rounded), badges when appropriate.
-
-**Named Rule: The Slight-Radius Rule.** Corners are never sharp (0px) and never aggressively rounded (16px+). 2–8px keeps the interface contemporary, sharp, and professional.
-
-### Borders
-
-Borders are minimal and always use the neutral stroke color (#e0e0e0 light, #383838 dark):
-
-- **Table borders:** 1px solid between cells and rows. Separates data without overwhelming.
-- **Input borders:** 1px solid, appears on focus or on interaction. No visible border at rest (flat style) or very light.
-- **Card borders:** Optional; sidebar uses a right border (1px) to separate it from the main area.
-- **Never use colored borders.** Borders are always neutral (stroke color); color is reserved for fills and text.
+The common radius scale is 2px for subtle details, 4px for controls, and 8px
+for panels and list rows. Use circular geometry only for indicators and
+round badges. Borders and dividers are generally 1px neutral strokes; active
+dark-theme states may add a contrasting Evergreen outline.
 
 ## Components
 
 ### Buttons
 
-**Character:** Flat, direct, confident. Buttons are high-contrast and clickable at a glance.
+Controls are compact and direct. Primary Fluent actions use the Evergreen
+shell with white text; secondary actions use neutral or transparent fills.
+Header search and icon controls are 32px high, with a translucent white
+surface and border over the branded header. Hover states change color or
+surface, and keyboard focus remains visible.
 
-- **Primary Button**
-  - Background: Evergreen green (#009485)
-  - Text: White (#ffffff)
-  - Padding: 8px 12px (compact, Fluent standard)
-  - Border-radius: 4px (sm)
-  - Hover: Background darkens to #008575; slight visual lift (no shadow, just color shift)
-  - Focus: 2px focus ring (typically browser default or Fluent-managed)
-  - Active/Pressed: #016e61 (deepest green)
-  - Transition: `background 0.15s ease` (fast motion token)
+### Chips
 
-- **Subtle Button**
-  - Background: Transparent or very light fill (#f5f5f5 on hover)
-  - Text: Green (#009485)
-  - Icon: Same color as text
-  - Padding: 8px 12px
-  - Border-radius: 4px
-  - Hover: Light gray background (#f5f5f5) with green text
-  - Use: Secondary actions, icon buttons in headers, toggle buttons for filters
+Recent-update presets and filters use compact Fluent toggle buttons. Selected
+states use the brand fill; labels remain visible so state is not conveyed by
+color alone.
 
-- **Ghost / Tertiary Button**
-  - Background: Transparent
-  - Text: Neutral foreground (#424242 on white, #d6d6d6 on dark)
-  - Border: Optional 1px stroke (gray)
-  - Padding: 8px 12px
-  - Hover: Very light background (#f5f5f5) or subtle color shift
-  - Use: Less important actions, back buttons, cancel buttons
+### Cards / Containers
 
-### Inputs & Search Boxes
+Most app regions are full-height panes separated by neutral borders. Dashboard
+cards use Fluent UI surfaces. The onboarding panel is a distinct bordered
+surface with a subtle gradient and shadow; do not generalize its treatment to
+all cards.
 
-- **Text Input / Search Box**
-  - Background: White (#ffffff light, #292929 dark)
-  - Text color: Neutral foreground 1
-  - Border: 1px solid neutral stroke (#e0e0e0) on focus or interaction; subtle/invisible at rest
-  - Border-radius: 4px
-  - Padding: 8px 12px
-  - Focus: 2px focus ring (green or browser default), border color brightens
-  - Placeholder text: Neutral foreground 3 (#616161), italic or lighter weight for distinction
-  - Icon (if present): Gray (#424242); turns green on focus
+### Inputs / Fields
+
+Search and column filters use Fluent UI inputs on neutral surfaces. Keep
+labels and placeholders legible in both themes, and preserve the visible
+keyboard focus treatment.
 
 ### Navigation
 
-- **Tab Navigation (Horizontal)**
-  - Background: Neutral background 2 (#fafafa)
-  - Border: 1px bottom border (neutral stroke) separates tabs from content
-  - Active Tab: Green (#009485) text + no underline or subtle green underline (2–3px thick)
-  - Inactive Tab: Neutral foreground 2 text
-  - Hover (inactive): Very light background or color shift to green
-  - Padding: ~12px 16px per tab
-  - Height: 44px total (tab bar)
-  - Focus ring: Visible on keyboard navigation
+The primary navigation is a compact icon rail that can expand to show labels.
+The selected tab has a neutral selected surface and a narrow Evergreen
+indicator that slides between tabs, with movement reduced when requested.
+The application list uses a filled Evergreen selected row, with
+favorite and recent-update indicators kept distinct.
 
-- **Sidebar Navigation (Vertical List)**
-  - Background: Neutral background 2
-  - Item: `.app-list__item` class
-  - Active Item: Green text or green left border (4px) + light green background (#d9f7f3)
-  - Inactive Item: Neutral text
-  - Hover: Light gray background (#f5f5f5) or very subtle gray
-  - Padding: 7px 12px (custom; icon + text)
-  - Keyboard shortcut: `↑↓` to navigate, `f` to favorite, `/` to focus search
-  - Recent badge: Small green circle or indicator next to updated items
+### Version Table
 
-### Chips / Filter Toggles
+Version data is the main working surface: a bordered, rounded container,
+neutral header row, 44px data rows, and quiet row separators. Hover highlights
+the row; long URIs truncate instead of forcing the table wider. Rows can be
+sorted, filtered, and horizontally scrolled.
 
-- **Chip / Toggle Button (small, for Recent filters)**
-  - Background: Transparent or neutral background 3
-  - Text: Neutral foreground 1
-  - Border: 1px stroke (neutral stroke)
-  - Border-radius: 4px (small) or 6px (medium)
-  - Padding: 4px 8px
-  - Selected/Checked: Green background (#009485) + white text
-  - Hover: Light gray background or green text
-  - Transition: 0.15s ease
+### Global Search
 
-### Cards & Containers
-
-- **Card / Panel**
-  - Background: White (#ffffff light, #1f1f1f dark)
-  - Border: None (relies on tonal layering and context)
-  - Shadow: None on desktop; optional on mobile for floating panels
-  - Padding: Typically 16px (lg)
-  - Border-radius: 6px (md) for emphasis, or no radius for structured layouts
-  - Dividers between cards: 1px neutral stroke
-
-- **Details Panel (Main Content Area)**
-  - Background: White
-  - Padding: 16px
-  - Title (header): 16px semibold, green text or neutral + green accent bar
-  - Metadata (e.g., "Updated 3 weeks ago"): 12px neutral foreground 3
-  - Actions (Copy, RSS, About link): Subtle buttons or inline links in green
-
-- **Table**
-  - Header row: Neutral background 2 (#fafafa) + bold 12px label text
-  - Data rows: White (#ffffff), alternating rows (every even row uses #f5f5f5 for scannability)
-  - Borders: 1px neutral stroke between cells and below header
-  - Padding: 12px per cell
-  - Row height: ~40px
-  - Hover row: Subtle gray highlight (#f5f5f5)
-  - Sorted column: Green text or green indicator (▲▼)
-
-### Global Search Overlay
-
-- **Trigger Button** (in header): Subtle button style (white text on green, 32px icon button or text+kbd trigger)
-- **Overlay / Modal**
-  - Background: White with 40% black backdrop over main content
-  - Width: ~600px max, centered, or full width on mobile
-  - Border-radius: 6px
-  - Padding: 16px
-  - Search input: Full width, 14px body text, 8px padding, no border (flat)
-  - Results: List of apps + version fields; highlighted matches in green
-  - Keyboard: Enter to select, ↑↓ to navigate, Escape to close
-
-### Toggle / Checkbox
-
-- **Toggle Button / Checkbox**
-  - Background: Fluent UI default (typically light gray or white with border)
-  - Checked state: Green fill (#009485) or green checkmark
-  - Unchecked state: Light gray or white + border
-  - Padding: 4px
-  - Border-radius: 3–4px
-  - Size: 16px × 16px typical
-  - Hover: Subtle shade shift
-  - Focus: 2px green focus ring
+The search trigger advertises `Ctrl K`. The overlay is capped at 580px, uses a
+blurred backdrop, and supports keyboard selection and Escape-to-close. Search
+matches are highlighted with the Evergreen tint.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do use the green (#009485) on primary actions only.** Button clicks, active navigation, brand presence. Every instance of green should feel intentional and important.
-- **Do maintain high contrast.** Text on background must pass WCAG AA (4.5:1 for body text). Test in both light and dark mode.
-- **Do use 14px body text.** Never go below 14px for on-screen reading, even on mobile. Labels and helpers can be 12px.
-- **Do pair green with white.** Green text on white background, or white text on green background. Never green on gray or green on green.
-- **Do make interactive elements obvious.** Button hover states must change (color, background, or subtle lift). Invisible states frustrate admins.
-- **Do keep padding and spacing generous.** 8px minimum between unrelated elements. Admins need room to click accurately, especially on touch devices.
-- **Do organize tables by density, not decoration.** Subtle alternating rows (white / light gray), light borders, align text left for easy scanning.
-- **Do use keyboard shortcuts.** Every navigation and action must be accessible by keyboard. Shortcuts (/, f, ?) are listed and always discoverable.
-- **Do respect dark mode.** All colors must invert intelligently. Test both themes equally; they're equally valid.
-- **Do use motion conservatively.** 150ms–200ms transitions on hover/focus. No decorative animations. Motion is feedback, not flourish.
+- **Do** use the resolved FluentProvider palette inside the app and preserve
+  the separate root fallbacks for portal content.
+- **Do** use neutral surfaces to keep version data readable and Evergreen
+  colors for meaningful state and action.
+- **Do** preserve the light and dark themes, keyboard focus, and reduced-motion
+  behavior.
+- **Do** use the 2px, 4px, and 8px radius steps for common components.
+- **Do** truncate long technical values when they cannot fit in their column.
 
 ### Don't:
 
-- **Don't use green as a neutral fill.** Backgrounds, containers, and cards are always white/gray, never tinted green.
-- **Don't use drop shadows on desktop.** Flat, tonal layering only. Shadows are reserved for mobile overlays.
-- **Don't mix rounded corners.** Use the radius scale (xs/sm/md/lg) consistently within a component family. Random radii look accidental.
-- **Don't nest too many grays.** The palette is intentionally limited (3–4 distinct backgrounds). More grays muddy hierarchy.
-- **Don't use color to convey information alone.** Status or importance must be supported by text labels or icons, not just color.
-- **Don't override focus rings.** All interactive elements must have a visible keyboard focus indicator. Don't hide it for aesthetics.
-- **Don't use decorative typefaces or serifs.** Segoe UI only. No Georgia, no custom fonts. Professional, familiar, efficient.
-- **Don't add unnecessary icons.** Icons clarify action, not decorate. Every icon should be immediately clear; if users need a label anyway, the icon didn't help.
-- **Don't use animations for state changes in tables.** Sorting, filtering, and column swaps should be instant. Animation here feels slow and defensive.
-- **Don't let content overflow containers.** Truncate long text with ellipsis (...) or wrap thoughtfully. Overflow breaks the layout's integrity.
+- **Don't** treat 14px as a minimum for every element; dense tables, metadata,
+  and chart captions intentionally use smaller text.
+- **Don't** add zebra striping to version rows; the current table uses dividers
+  and hover feedback.
+- **Don't** apply shadows to routine controls or every container; reserve
+  elevation for the components that already use it.
+- **Don't** rely on color alone for selected states or status.
+- **Don't** assume root fallback colors and FluentProvider tokens are
+  interchangeable, especially in dark mode.

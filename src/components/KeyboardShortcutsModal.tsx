@@ -41,21 +41,25 @@ export default function KeyboardShortcutsModal({
     <Dialog open={open} onOpenChange={(_e, data) => { if (!data.open) onClose(); }}>
       <DialogSurface
         backdrop={{ className: 'dialog-backdrop' }}
-        style={{ minWidth: 0, maxWidth: '740px', width: 'min(90vw, 740px)' }}
+        style={{
+          minWidth: 0,
+          maxWidth: welcome ? '640px' : '740px',
+          width: welcome ? 'min(90vw, 640px)' : 'min(90vw, 740px)',
+        }}
       >
-        <DialogTitle
-          action={
-            <Button
-              appearance="subtle"
-              icon={<DismissRegular />}
-              onClick={onClose}
-              aria-label="Close"
-            />
-          }
-        >
-          {welcome ? 'Welcome to Evergreen Workbench' : 'Help'}
-        </DialogTitle>
         <DialogBody>
+          <DialogTitle
+            action={
+              <Button
+                appearance="subtle"
+                icon={<DismissRegular />}
+                onClick={onClose}
+                aria-label="Close"
+              />
+            }
+          >
+            {welcome ? 'Welcome to Evergreen Workbench' : 'Help'}
+          </DialogTitle>
           <DialogContent>
             {!welcome && (
               <TabList
@@ -103,7 +107,7 @@ export default function KeyboardShortcutsModal({
                 </div>
                 {welcome && (
                   <div className="welcome-dialog__actions">
-                    <Button appearance="primary" onClick={onClose}>Explore apps</Button>
+                    <Button appearance="primary" className="brand-action" onClick={onClose}>Explore apps</Button>
                   </div>
                 )}
               </div>

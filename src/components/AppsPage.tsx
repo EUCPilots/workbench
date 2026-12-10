@@ -2,17 +2,18 @@ import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   Button,
   Spinner,
-  TabList,
-  Tab,
-  type SelectTabData,
 } from '@fluentui/react-components';
 import {
   NavigationRegular,
   InfoRegular,
+  InfoFilled,
   QuestionCircleRegular,
   BoxRegular,
   AppsListRegular,
+  AppsListFilled,
   DataBarVerticalRegular,
+  DataBarVerticalFilled,
+  PanelLeftRegular,
 } from '@fluentui/react-icons';
 import AppsSidebar from './AppsSidebar';
 import AppDetails from './AppDetails';
@@ -66,6 +67,8 @@ export default function AppsPage({ base }: AppsPageProps) {
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
+  const [navExpanded, setNavExpanded] = useState(false);
   const [favourites, setFavourites] = useState<Set<string>>(() => {
     try {
       const saved = localStorage.getItem('favouriteApps');
@@ -96,6 +99,10 @@ export default function AppsPage({ base }: AppsPageProps) {
   const { toast, showToast, dismissToast } = useToastNotification();
   const [activeHelpDialog, setActiveHelpDialog] = useState<'welcome' | 'help' | null>(null);
   const sidebarSearchRef = useRef<HTMLInputElement>(null);
+  const navToggleRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const catalogToggleRef = useRef<HTMLButtonElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
   const swipeStartX = useRef<number | null>(null);
   const swipeStartY = useRef<number | null>(null);
 
@@ -139,9 +146,18 @@ export default function AppsPage({ base }: AppsPageProps) {
     const handler = (e: MediaQueryListEvent) => {
       setIsMobile(e.matches);
       if (e.matches) setSidebarOpen(false);
+      else setSidebarOpen(true);
+      setNavOpen(false);
     };
     setIsMobile(mq.matches);
     if (mq.matches) setSidebarOpen(false);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1100px)');
+    const handler = (e: MediaQueryListEvent) => setNavExpanded(!e.matches);
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
   }, []);
@@ -217,15 +233,19 @@ export default function AppsPage({ base }: AppsPageProps) {
     }
   }, [orderedApps, selectedApp]);
 
-  const handleSelectApp = useCallback((name: string) => {
+  const handleSelectApp = useCallback((name: string, keepOpen = false) => {
     setSelectedApp(name);
     localStorage.setItem('selectedApp', name);
     history.replaceState(null, '', `#${name}`);
-    if (isMobile) setSidebarOpen(false);
+    if (isMobile && !keepOpen) {
+      setSidebarOpen(false);
+      requestAnimationFrame(() => mainRef.current?.focus());
+    }
   }, [isMobile]);
 
   const handleGlobalSearchSelect = useCallback((appName: string) => {
     setTab('apps');
+    setNavOpen(false);
     setSelectedApp(appName);
     localStorage.setItem('selectedApp', appName);
     history.replaceState(null, '', `#${appName}`);
@@ -285,7 +305,21 @@ export default function AppsPage({ base }: AppsPageProps) {
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       const target = e.target as HTMLElement;
-      const inInput = ['INPUT', 'TEXTAREA'].includes(target.tagName);
+      const inInput = ['INPUT', 'TEXTAREA'].includes(target.tagName) || target.isContentEditable;
+
+      if ((activeHelpDialog || document.body.classList.contains('search-open')) && e.key !== '?') return;
+
+      if (e.key === 'Escape' && navOpen) {
+        setNavOpen(false);
+        navToggleRef.current?.focus();
+        return;
+      }
+
+      if (e.key === 'Escape' && isMobile && sidebarOpen) {
+        setSidebarOpen(false);
+        catalogToggleRef.current?.focus();
+        return;
+      }
 
       if (e.key === '?' && !inInput) {
         e.preventDefault();
@@ -304,12 +338,17 @@ export default function AppsPage({ base }: AppsPageProps) {
 
       if (e.key === '/' && !inInput) {
         e.preventDefault();
-        sidebarSearchRef.current?.focus();
-        sidebarSearchRef.current?.select();
+        setSidebarOpen(true);
+        setNavOpen(false);
+        requestAnimationFrame(() => {
+          sidebarSearchRef.current?.focus();
+          sidebarSearchRef.current?.select();
+        });
         return;
       }
 
-      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !inInput) {
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !inInput &&
+          !target.closest('button, a, [role="dialog"], [role="menu"], [role="tablist"]')) {
         e.preventDefault();
         const idx = orderedApps.findIndex((a) => a.name === selectedApp);
         const next =
@@ -324,17 +363,17 @@ export default function AppsPage({ base }: AppsPageProps) {
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [tab, orderedApps, selectedApp, activeHelpDialog, closeHelpDialog, handleSelectApp, handleToggleFavourite]);
+  }, [tab, orderedApps, selectedApp, activeHelpDialog, closeHelpDialog, handleSelectApp, handleToggleFavourite, isMobile, navOpen, sidebarOpen]);
 
   const selectedEntry = useMemo(
     () => allApps.find((a) => a.name === selectedApp) ?? null,
     [allApps, selectedApp]
   );
 
-  const NAV_TABS: { id: Tab; label: string; icon: React.ReactElement }[] = [
-    { id: 'apps', label: 'Apps', icon: <AppsListRegular /> },
-    { id: 'dashboard', label: 'Dashboard', icon: <DataBarVerticalRegular /> },
-    { id: 'about', label: 'About', icon: <InfoRegular /> },
+  const NAV_TABS: { id: Tab; label: string; icon: React.ReactElement; selectedIcon: React.ReactElement }[] = [
+    { id: 'apps', label: 'Apps', icon: <AppsListRegular />, selectedIcon: <AppsListFilled /> },
+    { id: 'dashboard', label: 'Dashboard', icon: <DataBarVerticalRegular />, selectedIcon: <DataBarVerticalFilled /> },
+    { id: 'about', label: 'About', icon: <InfoRegular />, selectedIcon: <InfoFilled /> },
   ];
 
   function handleThresholdChange(h: number) {
@@ -356,11 +395,14 @@ export default function AppsPage({ base }: AppsPageProps) {
     else if (t === 'about') history.replaceState(null, '', '#about');
     else if (selectedApp) history.replaceState(null, '', `#${selectedApp}`);
     else history.replaceState(null, '', location.pathname);
-    if (isMobile) setSidebarOpen(false);
-  }
-
-  function handleTabSelect(_e: React.SyntheticEvent, data: SelectTabData) {
-    handleTabChange(data.value as Tab);
+    if (isMobile) {
+      setNavOpen(false);
+      setSidebarOpen(t === 'apps');
+      requestAnimationFrame(() => {
+        if (t === 'apps') sidebarSearchRef.current?.focus();
+        else mainRef.current?.focus();
+      });
+    }
   }
 
   function handleSidebarTouchStart(e: React.TouchEvent) {
@@ -376,6 +418,7 @@ export default function AppsPage({ base }: AppsPageProps) {
     swipeStartY.current = null;
     if (dx < -50 && Math.abs(dy) < Math.abs(dx) / 2) {
       setSidebarOpen(false);
+      catalogToggleRef.current?.focus();
     }
   }
 
@@ -390,9 +433,48 @@ export default function AppsPage({ base }: AppsPageProps) {
       {/* Header */}
       <header className="app-header">
         <div className="app-header__left">
+        {isMobile && (
+          <Button
+            ref={navToggleRef}
+            appearance="subtle"
+            className="header-icon-btn"
+            icon={<NavigationRegular />}
+            onClick={() => {
+              setSidebarOpen(false);
+              if (!navOpen) {
+                setNavOpen(true);
+                requestAnimationFrame(() => navRef.current?.querySelector<HTMLButtonElement>('[aria-current="page"]')?.focus());
+              } else {
+                setNavOpen(false);
+              }
+            }}
+            aria-label={navOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={navOpen}
+            aria-controls="primary-navigation"
+          />
+        )}
           <span className="app-header__title">Evergreen Workbench</span>
         </div>
         <div className="app-header__right">
+          {tab === 'apps' && (
+            <Button
+              ref={catalogToggleRef}
+              appearance="subtle"
+              className="header-icon-btn"
+              icon={<PanelLeftRegular />}
+              onClick={() => {
+                setNavOpen(false);
+                if (isMobile && !sidebarOpen) {
+                  requestAnimationFrame(() => sidebarSearchRef.current?.focus());
+                }
+                setSidebarOpen((open) => !open);
+              }}
+              aria-label={sidebarOpen ? 'Hide application list' : 'Show application list'}
+              aria-expanded={sidebarOpen}
+              aria-controls="application-list"
+              title={sidebarOpen ? 'Hide application list' : 'Show application list'}
+            />
+          )}
           {appData && (
             <GlobalSearch apps={allApps} onSelect={handleGlobalSearchSelect} />
           )}
@@ -408,43 +490,66 @@ export default function AppsPage({ base }: AppsPageProps) {
         </div>
       </header>
 
-      {/* Horizontal tab nav */}
-      <nav className="top-nav" aria-label="Main navigation">
-        <Button
-          appearance="subtle"
-          icon={<NavigationRegular />}
-          onClick={() => setSidebarOpen((o) => !o)}
-          aria-label={sidebarOpen ? 'Close navigation' : 'Open navigation'}
-          aria-expanded={sidebarOpen}
-          disabled={tab !== 'apps'}
-          className="sidebar-toggle-btn"
-        />
-        <TabList
-          selectedValue={tab}
-          onTabSelect={handleTabSelect}
-          appearance="transparent"
-        >
-          {NAV_TABS.map((t) => (
-            <Tab key={t.id} value={t.id} icon={t.icon}>
-              {t.label}
-            </Tab>
-          ))}
-        </TabList>
-      </nav>
-
       {/* Body */}
       <div className="app-body">
+        {isMobile && navOpen && (
+          <div className="sidebar-backdrop" onClick={() => {
+            setNavOpen(false);
+            navToggleRef.current?.focus();
+          }} aria-hidden="true" />
+        )}
+        <nav
+          ref={navRef}
+          id="primary-navigation"
+          className={`primary-nav${navExpanded ? ' primary-nav--expanded' : ''}${navOpen ? ' primary-nav--open' : ''}`}
+          data-active-tab={tab}
+          aria-label="Main navigation"
+          inert={isMobile && !navOpen}
+        >
+          {!isMobile && (
+            <Button
+              appearance="subtle"
+              className="primary-nav__item primary-nav__toggle"
+              icon={<NavigationRegular />}
+              onClick={() => setNavExpanded((expanded) => !expanded)}
+              aria-label={navExpanded ? 'Collapse navigation' : 'Expand navigation'}
+              aria-expanded={navExpanded}
+              aria-controls="primary-navigation"
+              title={navExpanded ? 'Collapse navigation' : 'Expand navigation'}
+            />
+          )}
+          {NAV_TABS.map((item) => (
+            <Button
+              key={item.id}
+              appearance="subtle"
+              className={`primary-nav__item${tab === item.id ? ' primary-nav__item--selected' : ''}`}
+              icon={tab === item.id ? item.selectedIcon : item.icon}
+              aria-current={tab === item.id ? 'page' : undefined}
+              aria-label={item.label}
+              title={item.label}
+              onClick={() => handleTabChange(item.id)}
+            >
+              <span className="primary-nav__label">{item.label}</span>
+            </Button>
+          ))}
+        </nav>
         {isMobile && sidebarOpen && tab === 'apps' && (
           <div
             className="sidebar-backdrop"
-            onClick={() => setSidebarOpen(false)}
+            onClick={() => {
+              setSidebarOpen(false);
+              catalogToggleRef.current?.focus();
+            }}
             aria-hidden="true"
           />
         )}
 
         {tab === 'apps' && (
           <aside
+            id="application-list"
             className={`sidebar${sidebarOpen ? ' sidebar--open' : ' sidebar--closed'}${isMobile ? ' sidebar--mobile' : ''}`}
+            aria-label="Application list"
+            inert={!sidebarOpen}
             onTouchStart={isMobile ? handleSidebarTouchStart : undefined}
             onTouchEnd={isMobile ? handleSidebarTouchEnd : undefined}
           >
@@ -475,7 +580,7 @@ export default function AppsPage({ base }: AppsPageProps) {
           </aside>
         )}
 
-        <main id="main-content" className={`main-content${!sidebarOpen || isMobile || tab !== 'apps' ? ' main-content--expanded' : ''}`}>
+        <main ref={mainRef} id="main-content" tabIndex={-1} className={`main-content${!sidebarOpen || isMobile || tab !== 'apps' ? ' main-content--expanded' : ''}`}>
           {tab === 'apps' && (
             <>
               {loading ? (
@@ -492,7 +597,10 @@ export default function AppsPage({ base }: AppsPageProps) {
                     versions={selectedEntry.versions}
                     lastUpdated={selectedEntry.lastUpdated}
                     winget={selectedEntry.winget}
-                    onBack={isMobile ? () => setSidebarOpen(true) : undefined}
+                    onBack={isMobile ? () => {
+                      setSidebarOpen(true);
+                      requestAnimationFrame(() => sidebarSearchRef.current?.focus());
+                    } : undefined}
                     base={base}
                   />
                 </ErrorBoundary>

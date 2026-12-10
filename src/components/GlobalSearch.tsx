@@ -61,6 +61,7 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -77,6 +78,7 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
 
   useEffect(() => {
     if (open) {
+      previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setInputValue('');
       setQuery('');
       setActiveIndex(0);
@@ -87,7 +89,10 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
     } else {
       document.body.classList.remove('search-open');
     }
-    return () => document.body.classList.remove('search-open');
+    return () => {
+      document.body.classList.remove('search-open');
+      if (open) previousFocusRef.current?.focus();
+    };
   }, [open]);
 
   useEffect(() => {
@@ -137,10 +142,10 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
   }, [appsWithLower, query]);
 
   const results = useMemo(
-    () => (showAll ? allResults : allResults.slice(0, MAX_APP_RESULTS)),
-    [allResults, showAll]
+    () => inputValue === query ? (showAll ? allResults : allResults.slice(0, MAX_APP_RESULTS)) : [],
+    [allResults, showAll, inputValue, query]
   );
-  const hiddenCount = allResults.length - results.length;
+  const hiddenCount = inputValue === query ? allResults.length - results.length : 0;
 
   const flatItems: Array<{ appName: string }> = useMemo(
     () => results.map((r) => ({ appName: r.appName })),
@@ -173,7 +178,7 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
     (e: React.KeyboardEvent) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setActiveIndex((i) => Math.min(i + 1, flatItems.length - 1));
+        setActiveIndex((i) => Math.min(i + 1, Math.max(flatItems.length - 1, 0)));
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         setActiveIndex((i) => Math.max(i - 1, 0));
@@ -210,22 +215,6 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
     );
   }
 
-  if (!open) {
-    return (
-      <Button
-        appearance="subtle"
-        icon={<SearchRegular />}
-        onClick={() => setOpen(true)}
-        aria-label="Open global search"
-        title="Search (Ctrl+K)"
-        className="global-search-trigger"
-      >
-        <span className="global-search-trigger__label">Search</span>
-        <kbd className="global-search-trigger__kbd">Ctrl K</kbd>
-      </Button>
-    );
-  }
-
   function handleOverlayKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
     if (e.key !== 'Tab' || !modalRef.current) return;
     const focusable = Array.from(modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
@@ -239,7 +228,20 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
     }
   }
 
-  return createPortal(
+  return (
+    <>
+      <Button
+        appearance="subtle"
+        icon={<SearchRegular />}
+        onClick={() => setOpen(true)}
+        aria-label="Open global search"
+        title="Search (Ctrl+K)"
+        className="global-search-trigger"
+      >
+        <span className="global-search-trigger__label">Search</span>
+        <kbd className="global-search-trigger__kbd">Ctrl K</kbd>
+      </Button>
+      {open && createPortal(
     <div
       className="global-search-overlay dialog-backdrop"
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
@@ -278,8 +280,12 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
             onKeyDown={handleKeyDown}
             autoComplete="off"
             spellCheck={false}
+            role="combobox"
+            aria-label="Search apps, versions, and WinGet IDs"
             aria-autocomplete="list"
-            aria-controls="global-search-results"
+            aria-expanded={results.length > 0}
+            aria-controls={results.length > 0 ? 'global-search-results' : undefined}
+            aria-activedescendant={results[activeIndex] ? `global-search-result-${activeIndex}` : undefined}
             style={{ width: '100%' }}
           />
         </div>
@@ -295,9 +301,11 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
             <div className="global-search-history__header">Recent searches</div>
             <ul className="global-search-history__list">
               {searchHistory.map((h) => (
-                <li key={h} className="global-search-history__item" onClick={() => applyHistoryQuery(h)}>
-                  <HistoryRegular aria-hidden="true" style={{ width: 12, height: 12 }} />
-                  <span className="global-search-history__text">{h}</span>
+                <li key={h} className="global-search-history__item">
+                  <button type="button" className="global-search-history__apply" onClick={() => { applyHistoryQuery(h); inputRef.current?.focus(); }}>
+                    <HistoryRegular aria-hidden="true" style={{ width: 12, height: 12 }} />
+                    <span className="global-search-history__text">{h}</span>
+                  </button>
                   <button
                     className="global-search-history__remove"
                     onClick={(e) => removeHistoryEntry(h, e)}
@@ -311,10 +319,13 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
           </div>
         )}
 
-        {inputValue.trim() !== '' && results.length === 0 && (
-          <div className="global-search-empty">
+        {inputValue.trim() !== '' && inputValue === query && results.length === 0 && (
+          <div className="global-search-empty" role="status">
             No results for <strong>"{inputValue}"</strong>
           </div>
+        )}
+        {inputValue.trim() !== '' && inputValue !== query && (
+          <div className="global-search-hint" role="status">Searching…</div>
         )}
 
         {results.length > 0 && (
@@ -327,6 +338,7 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
             {results.map((result, idx) => (
               <li
                 key={result.appName}
+                id={`global-search-result-${idx}`}
                 data-index={idx}
                 className={`global-search-result${activeIndex === idx ? ' global-search-result--active' : ''}`}
                 role="option"
@@ -376,6 +388,8 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
         )}
       </div>
     </div>,
-    document.body
+        document.body
+      )}
+    </>
   );
 }
