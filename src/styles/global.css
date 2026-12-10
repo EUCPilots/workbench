@@ -67,10 +67,10 @@
   --colorNeutralForeground2: #424242;
   --colorNeutralForeground3: #616161;
   --colorBrandForeground1: #00766f;
-  --colorBrandBackground: #00766f;
+  --colorBrandBackground: #0f7b6c;
   --colorBrandBackground2: #d9f7f3;
-  --colorBrandBackgroundHover: #006b63;
-  --colorBrandBackgroundPressed: #005d57;
+  --colorBrandBackgroundHover: #0c6a5d;
+  --colorBrandBackgroundPressed: #09594f;
   --colorNeutralForegroundOnBrand: #ffffff;
   --colorNeutralBackground3: #f0f0f0;
   --colorNeutralBackground5: #e0e0e0;
@@ -93,10 +93,10 @@
   --colorNeutralForeground2: #d6d6d6;
   --colorNeutralForeground3: #adadad;
   --colorBrandForeground1: #4db8ad;
-  --colorBrandBackground: #005d57;
+  --colorBrandBackground: #0b3d36;
   --colorBrandBackground2: #0d2926;
-  --colorBrandBackgroundHover: #004f4a;
-  --colorBrandBackgroundPressed: #003f3b;
+  --colorBrandBackgroundHover: #12554b;
+  --colorBrandBackgroundPressed: #17685b;
   --colorNeutralForegroundOnBrand: #ffffff;
   --colorNeutralBackground3: #333333;
   --colorNeutralBackground5: #3d3d3d;
@@ -179,6 +179,8 @@ a:hover {
    App Shell
    ============================================= */
 .app-header {
+  position: sticky;
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -492,6 +494,17 @@ a:hover {
 
 .app-list__item--active:hover {
   background: var(--colorBrandBackgroundHover);
+}
+
+[data-theme="dark"] .app-list__item--active,
+[data-theme="dark"] .brand-action:not(:disabled) {
+  outline: 1px solid #4db8ad;
+  outline-offset: -1px;
+}
+
+[data-theme="dark"] .fui-Checkbox__input:checked:not(:disabled) + .fui-Checkbox__indicator {
+  border-color: #4db8ad;
+  color: #fff;
 }
 
 .app-list__item-name {

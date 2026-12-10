@@ -529,6 +529,7 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
 
             <Button
               appearance="primary"
+              className="brand-action"
               size="small"
               onClick={() => exportToCSV(sortedVersions, appName)}
             >

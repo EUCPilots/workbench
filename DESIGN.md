@@ -96,7 +96,7 @@ The palette divides into three roles: a vibrant signature green for brand and ac
 ### Primary (Evergreen Green)
 
 - **Evergreen Vibrant** (#00766f): The signature brand color. Used on primary buttons, active navigation states, hover effects, and other elements requiring visual emphasis.
-- **Shell Green** (#0F7B6C light, #0B3D36 dark): Solid header colors matching the browser theme colors. The shell does not use a Mica backdrop.
+- **Shell Green** (#0F7B6C light, #0B3D36 dark): Solid header and primary control colors matching the browser theme colors. Dark-mode controls use a contrasting outline. The shell does not use a Mica backdrop.
 - **Evergreen Dark** (#006b63): Hover state for primary buttons and pressed navigation items. Slightly deeper, maintaining the forward-facing energy.
 - **Evergreen Pressed** (#005d57): Pressed/active state for buttons and toggles. The deepest variant, establishing clear state feedback.
 - **Evergreen Light** (#d9f7f3): Very light tint used as secondary background or badge fills. Provides visual hierarchy without competing with text.

@@ -103,7 +103,7 @@ export default function KeyboardShortcutsModal({
                 </div>
                 {welcome && (
                   <div className="welcome-dialog__actions">
-                    <Button appearance="primary" onClick={onClose}>Explore apps</Button>
+                    <Button appearance="primary" className="brand-action" onClick={onClose}>Explore apps</Button>
                   </div>
                 )}
               </div>

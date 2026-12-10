@@ -36,5 +36,25 @@ const winuiOverrides: Partial<Theme> = {
   curveDecelerateMid: 'cubic-bezier(0, 0, 0, 1)',
 };
 
-export const evergreenLightTheme: Theme = { ...createLightTheme(evergreenBrand), ...winuiOverrides };
-export const evergreenDarkTheme: Theme = { ...createDarkTheme(evergreenBrand), ...winuiOverrides };
+const lightControlColors: Partial<Theme> = {
+  colorBrandBackground: chromeColors.light,
+  colorBrandBackgroundHover: '#0c6a5d',
+  colorBrandBackgroundPressed: '#09594f',
+  colorBrandBackgroundSelected: chromeColors.light,
+  colorCompoundBrandBackground: chromeColors.light,
+  colorCompoundBrandBackgroundHover: '#0c6a5d',
+  colorCompoundBrandBackgroundPressed: '#09594f',
+};
+
+const darkControlColors: Partial<Theme> = {
+  colorBrandBackground: chromeColors.dark,
+  colorBrandBackgroundHover: '#12554b',
+  colorBrandBackgroundPressed: '#17685b',
+  colorBrandBackgroundSelected: chromeColors.dark,
+  colorCompoundBrandBackground: chromeColors.dark,
+  colorCompoundBrandBackgroundHover: '#12554b',
+  colorCompoundBrandBackgroundPressed: '#17685b',
+};
+
+export const evergreenLightTheme: Theme = { ...createLightTheme(evergreenBrand), ...winuiOverrides, ...lightControlColors };
+export const evergreenDarkTheme: Theme = { ...createDarkTheme(evergreenBrand), ...winuiOverrides, ...darkControlColors };
