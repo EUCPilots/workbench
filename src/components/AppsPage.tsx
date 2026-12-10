@@ -233,11 +233,11 @@ export default function AppsPage({ base }: AppsPageProps) {
     }
   }, [orderedApps, selectedApp]);
 
-  const handleSelectApp = useCallback((name: string) => {
+  const handleSelectApp = useCallback((name: string, keepOpen = false) => {
     setSelectedApp(name);
     localStorage.setItem('selectedApp', name);
     history.replaceState(null, '', `#${name}`);
-    if (isMobile) {
+    if (isMobile && !keepOpen) {
       setSidebarOpen(false);
       requestAnimationFrame(() => mainRef.current?.focus());
     }
