@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T10:17:14.000Z",
+  "generatedAt": "2026-12-10T12:29:59.000Z",
   "title": "Design System: Evergreen Workbench",
   "extensions": {
     "colorMeta": {
@@ -82,7 +82,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section and dialog headings."
+        "purpose": "Prominent help heading."
       },
       "body": {
         "displayName": "Body",
@@ -90,7 +90,11 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Compact filter headings and metadata labels."
+        "purpose": "Compact filter headings, metadata, and table values."
+      },
+      "caption-small": {
+        "displayName": "Small caption",
+        "purpose": "Compact chart axis labels."
       },
       "mono": {
         "displayName": "Monospace",
@@ -100,18 +104,18 @@
     "shadows": [
       {
         "name": "mobile-drawer",
-        "value": "2px 0 12px rgba(0, 0, 0, 0.2)",
-        "purpose": "Separates a mobile navigation drawer from content."
+        "value": "var(--shadow16)",
+        "purpose": "Fluent theme-aware shadow separating a mobile navigation drawer from content."
       },
       {
         "name": "onboarding-panel",
-        "value": "0 8px 24px rgba(0, 0, 0, 0.06)",
-        "purpose": "Gives the onboarding surface subtle separation."
+        "value": "var(--shadow4)",
+        "purpose": "Fluent theme-aware shadow giving the onboarding surface subtle separation."
       },
       {
         "name": "search-modal",
-        "value": "0 20px 60px rgba(0, 0, 0, 0.3)",
-        "purpose": "Separates global search from the blurred page backdrop."
+        "value": "var(--shadow64)",
+        "purpose": "Fluent theme-aware shadow separating global search from the blurred page backdrop."
       },
       {
         "name": "toast",
@@ -128,7 +132,7 @@
       {
         "name": "normal",
         "value": "200ms",
-        "purpose": "Panel and interface state transitions."
+        "purpose": "Mobile catalog drawer and interface state transitions."
       },
       {
         "name": "slower",
@@ -160,7 +164,7 @@
       {
         "name": "tablet",
         "value": "1024px",
-        "description": "Application list and content widths adjust."
+        "description": "Application list and content widths adjust; recent-update filters move below their label."
       },
       {
         "name": "compact-navigation",
@@ -175,8 +179,8 @@
       "kind": "custom",
       "refersTo": "app-list-active",
       "description": "A compact catalog row with a filled Evergreen selected state.",
-      "html": "<li class=\"ds-app-option\" role=\"option\" aria-selected=\"true\"><span>1Password</span><button aria-label=\"Pin 1Password\">Pin</button></li>",
-      "css": ".ds-app-option { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 1px 6px; padding: 7px 12px 7px 16px; border-radius: 8px; color: var(--colorNeutralForeground1); font-size: 13px; transition: background 167ms; } .ds-app-option:hover { background: var(--colorBrandBackground2); } .ds-app-option[aria-selected=\"true\"] { background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600; }"
+      "html": "<li class=\"ds-app-option ds-app-option--active\"><button aria-current=\"true\">1Password</button><button aria-label=\"Pin 1Password\">Pin</button></li>",
+      "css": ".ds-app-option { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 1px 6px; padding: 7px 12px 7px 16px; border-radius: 8px; color: var(--colorNeutralForeground1); font-size: 14px; line-height: 20px; transition: background 167ms; } .ds-app-option:hover { background: var(--colorBrandBackground2); } .ds-app-option--active { background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600; } .ds-app-option button { border: 0; background: transparent; color: inherit; font: inherit; }"
     },
     {
       "name": "Version Table",
@@ -217,7 +221,7 @@
       },
       {
         "name": "The Contextual Density Rule",
-        "body": "Use 14px for default interface text; retain the existing 11–13px sizes for dense data, compact controls, and metadata.",
+        "body": "Use 14px for default interface text and 12px for dense data, compact controls, and metadata. Reserve 10px for compact chart axis labels.",
         "section": "typography"
       }
     ],

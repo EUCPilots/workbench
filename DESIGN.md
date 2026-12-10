@@ -41,14 +41,14 @@ colors:
 typography:
   title:
     fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
-    fontSize: "15px"
-    fontWeight: 600
-    lineHeight: "20px"
-  headline:
-    fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
     fontSize: "16px"
     fontWeight: 600
-    lineHeight: "20px"
+    lineHeight: "22px"
+  headline:
+    fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: "26px"
   body:
     fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
     fontSize: "14px"
@@ -58,7 +58,12 @@ typography:
     fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
     fontSize: "12px"
     fontWeight: 600
-    lineHeight: "20px"
+    lineHeight: "16px"
+  caption-small:
+    fontFamily: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif"
+    fontSize: "10px"
+    fontWeight: 400
+    lineHeight: "14px"
   mono:
     fontFamily: "'Cascadia Code', 'Cascadia Mono', ui-monospace, Consolas, monospace"
 rounded:
@@ -167,17 +172,18 @@ platforms. Monospace is reserved for PowerShell commands and technical values.
 
 ### Hierarchy
 
-- **Title** (600, 15px, 20px line-height): Application shell title.
-- **Headline** (600, 16px, 20px line-height): Section and dialog headings.
+- **Headline** (600, 20px, 26px line-height): Prominent help heading.
+- **Title** (600, 16px, 22px line-height): Application shell and section titles.
 - **Body** (400, 14px, 20px line-height): Default interface text and controls.
-- **Label** (usually 600, 12px): Compact filter headings and metadata labels.
-- **Dense data** (400, 12–13px): Table values, list items, and secondary
-  metadata; keep these sizes limited to high-density contexts.
+- **Label** (usually 600, 12px, 16px line-height): Compact filter headings and
+  metadata labels. Table values also use this size at regular weight.
+- **Small caption** (400, 10px, 14px line-height): Compact chart axis labels.
 
 ### Named Rules
 
-**The Contextual Density Rule.** Use 14px for default interface text; retain
-the existing 11–13px sizes for dense data, compact controls, and metadata.
+**The Contextual Density Rule.** Use 14px for default interface text and 12px
+for dense data, compact controls, and metadata. Reserve 10px for compact chart
+axis labels.
 
 ## Layout
 
@@ -185,6 +191,8 @@ The wide-screen shell has three regions: a 56px icon rail (expandable to
 200px), a 320px application list, and a flexible detail area. At widths up to
 1100px, the primary navigation defaults to its compact rail. The application
 list narrows to 260px at 1024px and below.
+At that width, its recent-update filters move below their label to keep the
+buttons readable.
 
 At 767px and below, the navigation and application list become separate
 off-canvas panels, each up to 85vw wide. The navigation is capped at 280px and
@@ -205,12 +213,14 @@ be activated to reveal its full text.
 ## Elevation & Depth
 
 Ordinary sections use tonal surfaces and dividers rather than shadows.
-Elevation is selective, not strictly mobile-only: the mobile navigation
-drawers use `2px 0 12px rgba(0, 0, 0, 0.2)`, the onboarding panel uses
-`0 8px 24px rgba(0, 0, 0, 0.06)`, and overlays and toasts use stronger
-shadows to separate them from content.
+Elevation is selective, not strictly mobile-only: mobile navigation drawers use
+the Fluent `shadow16` token, the onboarding panel uses `shadow4`, and global
+search uses `shadow64`. Fluent shadows adapt to the active theme; the portal
+uses matching light and dark fallbacks. Toasts retain their separate shadow.
+Drawer and dialog backdrops use the Fluent `colorBackgroundOverlay` token.
 
-Fast state transitions use 167ms; standard layout transitions use 200ms.
+Fast state transitions use 167ms. Desktop navigation and catalog widths change
+immediately; mobile drawers slide using transforms over 167–200ms.
 Reduced-motion preferences reduce animations and transitions across the UI.
 
 ## Shapes
@@ -285,8 +295,8 @@ matches are highlighted with the Evergreen tint.
 
 ### Don't:
 
-- **Don't** treat 14px as a minimum for every element; dense tables and
-  metadata intentionally use smaller text.
+- **Don't** treat 14px as a minimum for every element; dense tables, metadata,
+  and chart captions intentionally use smaller text.
 - **Don't** add zebra striping to version rows; the current table uses dividers
   and hover feedback.
 - **Don't** apply shadows to routine controls or every container; reserve
