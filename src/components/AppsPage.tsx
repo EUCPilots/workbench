@@ -433,28 +433,26 @@ export default function AppsPage({ base }: AppsPageProps) {
       {/* Header */}
       <header className="app-header">
         <div className="app-header__left">
+        {isMobile && (
           <Button
             ref={navToggleRef}
             appearance="subtle"
             className="header-icon-btn"
             icon={<NavigationRegular />}
             onClick={() => {
-              if (isMobile) {
-                setSidebarOpen(false);
-                if (!navOpen) {
-                  setNavOpen(true);
-                  requestAnimationFrame(() => navRef.current?.querySelector<HTMLButtonElement>('[aria-current="page"]')?.focus());
-                } else {
-                  setNavOpen(false);
-                }
+              setSidebarOpen(false);
+              if (!navOpen) {
+                setNavOpen(true);
+                requestAnimationFrame(() => navRef.current?.querySelector<HTMLButtonElement>('[aria-current="page"]')?.focus());
               } else {
-                setNavExpanded((expanded) => !expanded);
+                setNavOpen(false);
               }
             }}
-            aria-label={isMobile ? (navOpen ? 'Close navigation' : 'Open navigation') : (navExpanded ? 'Collapse navigation' : 'Expand navigation')}
-            aria-expanded={isMobile ? navOpen : navExpanded}
+            aria-label={navOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={navOpen}
             aria-controls="primary-navigation"
           />
+        )}
           <span className="app-header__title">Evergreen Workbench</span>
         </div>
         <div className="app-header__right">
@@ -508,6 +506,18 @@ export default function AppsPage({ base }: AppsPageProps) {
           aria-label="Main navigation"
           inert={isMobile && !navOpen}
         >
+          {!isMobile && (
+            <Button
+              appearance="subtle"
+              className="primary-nav__item primary-nav__toggle"
+              icon={<NavigationRegular />}
+              onClick={() => setNavExpanded((expanded) => !expanded)}
+              aria-label={navExpanded ? 'Collapse navigation' : 'Expand navigation'}
+              aria-expanded={navExpanded}
+              aria-controls="primary-navigation"
+              title={navExpanded ? 'Collapse navigation' : 'Expand navigation'}
+            />
+          )}
           {NAV_TABS.map((item) => (
             <Button
               key={item.id}

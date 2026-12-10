@@ -334,6 +334,7 @@ a:hover {
   background: var(--colorNeutralBackground2);
   border-right: 1px solid var(--colorNeutralStroke2);
   overflow: hidden;
+  transition: width var(--duration-normal) var(--easing-ease-out-expo);
 }
 
 .primary-nav--expanded {
@@ -344,7 +345,7 @@ a:hover {
   content: '';
   position: absolute;
   left: 4px;
-  top: 18px;
+  top: calc(18px + var(--primary-nav-step));
   z-index: 1;
   width: 3px;
   height: 20px;
@@ -378,6 +379,16 @@ a:hover {
 .primary-nav__item--selected {
   background: var(--colorNeutralBackground1Selected) !important;
   font-weight: 600 !important;
+}
+
+.primary-nav__toggle {
+  width: 48px !important;
+  max-width: 100% !important;
+}
+
+.primary-nav__toggle:hover .fui-Button__icon,
+.primary-nav__toggle:active .fui-Button__icon {
+  color: var(--colorNeutralForeground1) !important;
 }
 
 .primary-nav__item .fui-Button__icon {
@@ -1977,6 +1988,10 @@ body.search-open #root {
 
   .primary-nav .primary-nav__label {
     display: inline;
+  }
+
+  .primary-nav::before {
+    top: 18px;
   }
 
   .sidebar--mobile.sidebar--closed {

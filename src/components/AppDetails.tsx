@@ -110,15 +110,6 @@ const DROPDOWN_FILTER_COLS = new Set([
   'Ring', 'Language', 'Throttle', 'Track', 'Product'
 ]);
 
-function getFileType(v: AppVersion): string {
-  if (v.Type && typeof v.Type === 'string' && v.Type.trim()) return v.Type.trim();
-  if (v.URI) {
-    const ext = v.URI.split('?')[0].split('.').pop();
-    if (ext) return ext.toLowerCase();
-  }
-  return 'unknown';
-}
-
 function exportToCSV(rows: AppVersion[], filename: string) {
   const allKeys = Array.from(new Set(rows.flatMap((r) => Object.keys(r))));
   const header = allKeys.join(',');
@@ -154,23 +145,20 @@ function formatDate(iso: string | null): string | null {
   }
 }
 
-function loadSavedFilters(name: string): { archs: Set<string>; types: Set<string> } | null {
+function loadSavedArchitectures(name: string): Set<string> | null {
   try {
     const raw = localStorage.getItem(`columnFilters__${name}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return { archs: new Set(parsed.archs), types: new Set(parsed.types) };
+    return new Set(parsed.archs);
   } catch {
     return null;
   }
 }
 
-function saveFilters(name: string, archs: Set<string>, types: Set<string>) {
+function saveArchitectures(name: string, archs: Set<string>) {
   try {
-    localStorage.setItem(`columnFilters__${name}`, JSON.stringify({
-      archs: Array.from(archs),
-      types: Array.from(types),
-    }));
+    localStorage.setItem(`columnFilters__${name}`, JSON.stringify({ archs: Array.from(archs) }));
   } catch { /* ignore */ }
 }
 
@@ -190,15 +178,9 @@ function saveHiddenColumns(name: string, hidden: Set<string>) {
 }
 
 function initArchitectures(name: string, archs: string[]): Set<string> {
-  const saved = loadSavedFilters(name);
-  if (saved) return new Set(archs.filter((a) => saved.archs.has(a)));
+  const saved = loadSavedArchitectures(name);
+  if (saved) return new Set(archs.filter((a) => saved.has(a)));
   return new Set(archs);
-}
-
-function initFileTypes(name: string, types: string[]): Set<string> {
-  const saved = loadSavedFilters(name);
-  if (saved) return new Set(types.filter((t) => saved.types.has(t)));
-  return new Set(types);
 }
 
 export default function AppDetails({ appName, displayName, link, versions, lastUpdated, winget, onBack, base }: AppDetailsProps) {
@@ -213,62 +195,38 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
     return Array.from(set).sort();
   }, [versions]);
 
-  const fileTypes = useMemo(() => {
-    const set = new Set<string>();
-    versions.forEach((v) => set.add(getFileType(v)));
-    return Array.from(set).sort();
-  }, [versions]);
-
   const [selectedArchitectures, setSelectedArchitectures] = useState<Set<string>>(
     () => initArchitectures(appName, architectures)
-  );
-  const [selectedFileTypes, setSelectedFileTypes] = useState<Set<string>>(
-    () => initFileTypes(appName, fileTypes)
   );
 
   useEffect(() => {
     setSelectedArchitectures(initArchitectures(appName, architectures));
-    setSelectedFileTypes(initFileTypes(appName, fileTypes));
     setHiddenColumns(loadHiddenColumns(appName));
     setColumnSearch({});
-  }, [appName, architectures, fileTypes]);
+  }, [appName, architectures]);
 
   const filteredVersions = useMemo(() => {
     return versions.filter((v) => {
       const arch = v.Architecture ?? '';
-      const ft = getFileType(v);
       const archMatch = architectures.length === 0 || selectedArchitectures.has(arch) || (!arch && selectedArchitectures.size === 0);
-      const ftMatch = fileTypes.length === 0 || selectedFileTypes.has(ft);
-      return archMatch && ftMatch;
+      return archMatch;
     });
-  }, [versions, selectedArchitectures, selectedFileTypes, architectures, fileTypes]);
+  }, [versions, selectedArchitectures, architectures]);
 
   function toggleArch(arch: string) {
     setSelectedArchitectures((prev) => {
       const next = new Set(prev);
       if (next.has(arch)) next.delete(arch);
       else next.add(arch);
-      saveFilters(appName, next, selectedFileTypes);
-      return next;
-    });
-  }
-
-  function toggleFileType(ft: string) {
-    setSelectedFileTypes((prev) => {
-      const next = new Set(prev);
-      if (next.has(ft)) next.delete(ft);
-      else next.add(ft);
-      saveFilters(appName, selectedArchitectures, next);
+      saveArchitectures(appName, next);
       return next;
     });
   }
 
   function clearFilters() {
     const archs = new Set(architectures);
-    const types = new Set(fileTypes);
     setSelectedArchitectures(archs);
-    setSelectedFileTypes(types);
-    saveFilters(appName, archs, types);
+    saveArchitectures(appName, archs);
   }
 
   const columns = useMemo(() => {
@@ -447,8 +405,8 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
 
       <div className="details-panel__body">
         {/* Filters */}
-        <div className="filter-section">
-          {architectures.length > 0 && (
+        {architectures.length > 0 && (
+          <div className="filter-section">
             <div className="filter-group">
               <span className="filter-group__label">Architecture</span>
               <div className="filter-group__options">
@@ -462,24 +420,8 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
                 ))}
               </div>
             </div>
-          )}
-
-          {fileTypes.length > 0 && (
-            <div className="filter-group">
-              <span className="filter-group__label">Type</span>
-              <div className="filter-group__options">
-                {fileTypes.map((ft) => (
-                  <Checkbox
-                    key={ft}
-                    label={ft}
-                    checked={selectedFileTypes.has(ft)}
-                    onChange={() => toggleFileType(ft)}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {copyError && (
           <div className="copy-error-notice" role="alert">
@@ -498,9 +440,11 @@ export default function AppDetails({ appName, displayName, link, versions, lastU
                 Clear search
               </Button>
             )}
-            <Button appearance="outline" size="small" onClick={clearFilters}>
-              Clear filters
-            </Button>
+            {architectures.length > 0 && (
+              <Button appearance="outline" size="small" onClick={clearFilters}>
+                Clear filters
+              </Button>
+            )}
 
             {/* Column visibility picker */}
             <Menu>
