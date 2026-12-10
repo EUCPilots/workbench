@@ -184,11 +184,21 @@ a:hover {
   justify-content: space-between;
   height: 48px;
   padding: 0 16px;
-  background: var(--colorBrandBackground);
-  color: var(--colorNeutralForegroundOnBrand);
+  background: #0f7b6c;
+  color: #fff;
   flex-shrink: 0;
   z-index: 20;
   gap: 8px;
+  -webkit-app-region: drag;
+}
+
+[data-theme="dark"] .app-header {
+  background: #0b3d36;
+}
+
+.app-header button,
+.app-header a {
+  -webkit-app-region: no-drag;
 }
 
 .app-header__left {
@@ -307,20 +317,66 @@ a:hover {
   overflow: hidden;
 }
 
-/* =============================================
-   Horizontal Tab Navigation
-   ============================================= */
-.top-nav {
+/* Primary navigation */
+.primary-nav {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 12px;
-  height: 44px;
-  background: var(--colorNeutralBackground2);
-  border-bottom: 1px solid var(--colorNeutralStroke2);
+  flex-direction: column;
+  gap: 2px;
+  width: 56px;
   flex-shrink: 0;
+  padding: 8px 4px;
+  background: var(--colorNeutralBackground2);
+  border-right: 1px solid var(--colorNeutralStroke2);
+  overflow: hidden;
+}
+
+.primary-nav--expanded {
+  width: 200px;
+}
+
+.primary-nav__item {
   position: relative;
-  z-index: 1;
+  flex-shrink: 0;
+  justify-content: flex-start !important;
+  width: 100%;
+  min-width: 0 !important;
+  height: 40px;
+  padding: 0 12px !important;
+  border-radius: 4px !important;
+  color: var(--colorNeutralForeground1) !important;
+  font-weight: 400 !important;
+}
+
+.primary-nav__item--selected {
+  background: var(--colorNeutralBackground1Selected) !important;
+  font-weight: 600 !important;
+}
+
+.primary-nav__item--selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 3px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--colorBrandForeground1);
+}
+
+.primary-nav__item .fui-Button__icon {
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.primary-nav__label {
+  display: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.primary-nav--expanded .primary-nav__label {
+  display: inline;
 }
 
 /* =============================================
@@ -355,7 +411,7 @@ a:hover {
   top: 48px;
   left: 0;
   bottom: 0;
-  width: 300px;
+  width: min(300px, 85vw);
   transform: translateX(-100%);
   z-index: 30;
   box-shadow: 2px 0 12px rgba(0, 0, 0, 0.2);
@@ -364,7 +420,7 @@ a:hover {
 
 .sidebar--mobile.sidebar--open {
   transform: translateX(0);
-  width: 300px;
+  width: min(300px, 85vw);
 }
 
 .sidebar-backdrop {
@@ -1825,7 +1881,7 @@ body.search-open #root {
    Responsive — Tablet (≤1024px)
    ============================================= */
 @media (max-width: 1024px) {
-  .sidebar:not(.sidebar--mobile) {
+  .sidebar--open:not(.sidebar--mobile) {
     width: 260px;
   }
 
@@ -1850,8 +1906,45 @@ body.search-open #root {
     font-size: 13px;
   }
 
+  .app-header__right {
+    gap: 4px;
+  }
+
+  .global-search-trigger {
+    width: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  .global-search-trigger__label,
+  .global-search-trigger__kbd {
+    display: none;
+  }
+
+  .primary-nav,
+  .primary-nav--expanded {
+    position: fixed;
+    top: 48px;
+    bottom: 0;
+    left: 0;
+    width: min(280px, 85vw);
+    z-index: 30;
+    transform: translateX(-100%);
+    transition: transform var(--duration-fast) ease;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .primary-nav--open {
+    transform: translateX(0);
+  }
+
+  .primary-nav .primary-nav__label {
+    display: inline;
+  }
+
   .sidebar--mobile.sidebar--closed {
-    width: 300px;
+    width: min(300px, 85vw);
   }
 
   .main-content {
@@ -1916,6 +2009,24 @@ body.search-open #root {
 
   .empty-state {
     padding: 32px 16px;
+  }
+}
+
+@media (forced-colors: active) {
+  .primary-nav__item--selected {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .primary-nav__item--selected::before {
+    background: Highlight;
+  }
+}
+
+@media (display-mode: window-controls-overlay) {
+  .app-header {
+    padding-left: max(16px, env(titlebar-area-x, 0px));
+    padding-right: max(16px, calc(100% - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100%)));
   }
 }
 
