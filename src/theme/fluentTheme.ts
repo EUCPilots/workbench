@@ -1,4 +1,4 @@
-import { createLightTheme, createDarkTheme, type BrandVariants } from '@fluentui/react-components';
+import { createLightTheme, createDarkTheme, type BrandVariants, type Theme } from '@fluentui/react-components';
 
 const evergreenBrand: BrandVariants = {
   10: '#010e0d',
@@ -19,5 +19,22 @@ const evergreenBrand: BrandVariants = {
   160: '#d9f7f3',
 };
 
-export const evergreenLightTheme = createLightTheme(evergreenBrand);
-export const evergreenDarkTheme = createDarkTheme(evergreenBrand);
+// WinUI 3 / Windows 11 metrics and typography layered over the Evergreen brand
+export const winuiFontFamily = "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif";
+
+export const chromeColors = { light: '#0F7B6C', dark: '#0B3D36' } as const;
+
+const winuiOverrides: Partial<Theme> = {
+  fontFamilyBase: winuiFontFamily,
+  borderRadiusNone: '0',
+  borderRadiusSmall: '2px',
+  borderRadiusMedium: '4px',
+  borderRadiusLarge: '8px',
+  borderRadiusXLarge: '8px',
+  durationFaster: '83ms',
+  durationFast: '167ms',
+  curveDecelerateMid: 'cubic-bezier(0, 0, 0, 1)',
+};
+
+export const evergreenLightTheme: Theme = { ...createLightTheme(evergreenBrand), ...winuiOverrides };
+export const evergreenDarkTheme: Theme = { ...createDarkTheme(evergreenBrand), ...winuiOverrides };

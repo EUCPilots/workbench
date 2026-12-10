@@ -95,7 +95,8 @@ The palette divides into three roles: a vibrant signature green for brand and ac
 
 ### Primary (Evergreen Green)
 
-- **Evergreen Vibrant** (#00766f): The signature brand color. Used on primary buttons, active navigation states, hover effects, the top navigation bar background, and any element requiring maximum visual emphasis. Its vibrant character defines the brand presence and commands trust while preserving WCAG color contrast for text on light surfaces.
+- **Evergreen Vibrant** (#00766f): The signature brand color. Used on primary buttons, active navigation states, hover effects, and other elements requiring visual emphasis.
+- **Shell Green** (#0F7B6C light, #0B3D36 dark): Solid header colors matching the browser theme colors. The shell does not use a Mica backdrop.
 - **Evergreen Dark** (#006b63): Hover state for primary buttons and pressed navigation items. Slightly deeper, maintaining the forward-facing energy.
 - **Evergreen Pressed** (#005d57): Pressed/active state for buttons and toggles. The deepest variant, establishing clear state feedback.
 - **Evergreen Light** (#d9f7f3): Very light tint used as secondary background or badge fills. Provides visual hierarchy without competing with text.
@@ -155,7 +156,9 @@ Segoe UI is the system default on Windows and macOS; fallbacks ensure consistenc
 
 ### Grid & Container
 
-The Workbench uses a flexible, two-column layout: a 320px left sidebar (or 300px on mobile) containing app navigation and search, and a variable-width main content area. No strict grid is imposed; CSS flexbox and CSS Grid are used contextually.
+The Workbench uses a left navigation pane, an application list alongside it on
+the Apps page, and a flexible main content area. The application list is 320px
+wide on desktop, 260px on tablet, and up to 300px on mobile.
 
 ### Spacing Rhythm
 
@@ -171,9 +174,9 @@ Example: `.app-header` uses `padding: 0 16px` (lg); `.app-list__item` uses `padd
 
 ### Responsive Behavior
 
-- **Desktop (>768px):** Two-column layout; sidebar 320px, main area flexible. Full navigation visible.
-- **Tablet/Mobile (<768px):** Sidebar collapses into a fixed overlay (300px, full height, -100% off-screen). Toggle button in header reveals/hides it. Main area takes full width when sidebar is closed.
-- **Tab Navigation:** Horizontal tab bar below header; scrollable on narrow screens. Tab text is single-line (no wrapping).
+- **Desktop (>1100px):** Expanded primary navigation, application list, and flexible detail area.
+- **Tablet (768–1100px):** Primary navigation defaults to an icon-only rail and can be expanded.
+- **Mobile (<768px):** Primary navigation and the application list open as separate dismissible overlays. Header controls open each pane.
 
 ### Density
 
@@ -265,14 +268,11 @@ Borders are minimal and always use the neutral stroke color (#e0e0e0 light, #383
 
 ### Navigation
 
-- **Tab Navigation (Horizontal)**
-  - Background: Neutral background 2 (#fafafa)
-  - Border: 1px bottom border (neutral stroke) separates tabs from content
-  - Active Tab: Green (#009485) text + no underline or subtle green underline (2–3px thick)
-  - Inactive Tab: Neutral foreground 2 text
-  - Hover (inactive): Very light background or color shift to green
-  - Padding: ~12px 16px per tab
-  - Height: 44px total (tab bar)
+- **Primary Navigation**
+  - Background: Neutral background 2
+  - Items: 40px high with regular icons; the selected item uses a filled icon,
+    a neutral selected background, and a green indicator
+  - Expanded width: 200px; compact width: 56px
   - Focus ring: Visible on keyboard navigation
 
 - **Sidebar Navigation (Vertical List)**

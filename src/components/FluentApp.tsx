@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { FluentProvider } from '@fluentui/react-components';
-import { evergreenLightTheme, evergreenDarkTheme } from '../theme/fluentTheme';
+import { evergreenLightTheme, evergreenDarkTheme, chromeColors } from '../theme/fluentTheme';
 import AppsPage from './AppsPage';
 
 interface FluentAppProps {
@@ -21,6 +21,12 @@ export default function FluentApp({ base }: FluentAppProps) {
     window.addEventListener('theme-change', handler);
     return () => window.removeEventListener('theme-change', handler);
   }, []);
+
+  // Keep browser/PWA chrome in sync with the in-app theme, including manual overrides
+  useEffect(() => {
+    const color = isDark ? chromeColors.dark : chromeColors.light;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
+  }, [isDark]);
 
   return (
     <FluentProvider
