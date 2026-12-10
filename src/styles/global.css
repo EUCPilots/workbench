@@ -2280,20 +2280,6 @@ body.search-open #root {
   gap: 12px;
 }
 
-.welcome-dialog__surface .fui-DialogTitle {
-  padding-right: 40px;
-}
-
-.welcome-dialog__surface .fui-DialogTitle__action {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-}
-
-.welcome-dialog__surface .fui-DialogBody {
-  display: block;
-}
-
 .welcome-dialog__actions {
   display: flex;
   justify-content: flex-end;
