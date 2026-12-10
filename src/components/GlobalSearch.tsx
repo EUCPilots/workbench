@@ -215,22 +215,6 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
     );
   }
 
-  if (!open) {
-    return (
-      <Button
-        appearance="subtle"
-        icon={<SearchRegular />}
-        onClick={() => setOpen(true)}
-        aria-label="Open global search"
-        title="Search (Ctrl+K)"
-        className="global-search-trigger"
-      >
-        <span className="global-search-trigger__label">Search</span>
-        <kbd className="global-search-trigger__kbd">Ctrl K</kbd>
-      </Button>
-    );
-  }
-
   function handleOverlayKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
     if (e.key !== 'Tab' || !modalRef.current) return;
     const focusable = Array.from(modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
@@ -244,7 +228,20 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
     }
   }
 
-  return createPortal(
+  return (
+    <>
+      <Button
+        appearance="subtle"
+        icon={<SearchRegular />}
+        onClick={() => setOpen(true)}
+        aria-label="Open global search"
+        title="Search (Ctrl+K)"
+        className="global-search-trigger"
+      >
+        <span className="global-search-trigger__label">Search</span>
+        <kbd className="global-search-trigger__kbd">Ctrl K</kbd>
+      </Button>
+      {open && createPortal(
     <div
       className="global-search-overlay dialog-backdrop"
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
@@ -391,6 +388,8 @@ export default function GlobalSearch({ apps, onSelect }: GlobalSearchProps) {
         )}
       </div>
     </div>,
-    document.body
+        document.body
+      )}
+    </>
   );
 }
