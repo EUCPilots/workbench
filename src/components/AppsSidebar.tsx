@@ -30,7 +30,7 @@ interface AppsSidebarProps {
   selectedApp: string | null;
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  onSelectApp: (name: string) => void;
+  onSelectApp: (name: string, keepOpen?: boolean) => void;
   totalCount: number;
   favourites: Set<string>;
   onToggleFavourite: (name: string) => void;
@@ -54,12 +54,17 @@ const AppListItem = memo(function AppListItem({ app, isActive, isFav, onSelect, 
     <li
       data-name={app.name}
       className={`app-list__item${isActive ? ' app-list__item--active' : ''}`}
-      onClick={() => onSelect(app.name)}
-      role="option"
-      aria-selected={isActive}
       title={recent ? `${app.displayName} — updated recently` : app.displayName}
     >
-      <span className="app-list__item-name">{app.displayName}</span>
+      <button
+        type="button"
+        className="app-list__item-name"
+        tabIndex={isActive ? 0 : -1}
+        aria-current={isActive ? 'true' : undefined}
+        onClick={() => onSelect(app.name)}
+      >
+        {app.displayName}
+      </button>
       <span className="app-list__item-actions">
         {recent && (
           <span className="app-list__badge" aria-label="Updated recently" title="Updated in the selected timeframe" />
@@ -70,6 +75,7 @@ const AppListItem = memo(function AppListItem({ app, isActive, isFav, onSelect, 
           icon={isFav ? <StarFilled aria-hidden="true" /> : <StarRegular aria-hidden="true" />}
           className={`app-list__star${isFav ? ' app-list__star--active' : ''}`}
           onClick={(e) => { e.stopPropagation(); onToggleFavourite(app.name); }}
+          tabIndex={isActive ? 0 : -1}
           aria-label={isFav ? `Unpin ${app.displayName}` : `Pin ${app.displayName}`}
           title={isFav ? 'Remove from pinned' : 'Pin to top'}
         />
@@ -122,6 +128,27 @@ export default function AppsSidebar({
     );
   }
 
+  function handleListKeyDown(event: React.KeyboardEvent<HTMLUListElement>) {
+    if (!event.currentTarget.contains(event.target as Node) ||
+        !(event.target as HTMLElement).classList.contains('app-list__item-name')) return;
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'Home' && event.key !== 'End') return;
+
+    event.preventDefault();
+    const ordered = [...pinned, ...rest];
+    const index = ordered.findIndex((app) => app.name === selectedApp);
+    const nextIndex = event.key === 'Home' ? 0
+      : event.key === 'End' ? ordered.length - 1
+      : Math.max(0, Math.min(ordered.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)));
+    const next = ordered[nextIndex];
+    if (!next) return;
+    onSelectApp(next.name, true);
+    requestAnimationFrame(() => {
+      listRef.current?.querySelector<HTMLButtonElement>(
+        `[data-name="${CSS.escape(next.name)}"] .app-list__item-name`
+      )?.focus();
+    });
+  }
+
   return (
     <div className="apps-panel">
       <p className="apps-panel__count" id="apps-list-label">
@@ -135,7 +162,7 @@ export default function AppsSidebar({
           placeholder="Search..."
           value={searchQuery}
           onChange={(_e, data) => onSearchChange(data.value)}
-          aria-label="Search"
+          aria-label="Search applications"
           style={{ width: '100%' }}
         />
       </div>
@@ -143,9 +170,8 @@ export default function AppsSidebar({
       <ul
         ref={listRef}
         className="app-list"
-        role="listbox"
-        aria-label="Application list"
         aria-labelledby="apps-list-label"
+        onKeyDown={handleListKeyDown}
       >
         {pinned.length > 0 && (
           <>

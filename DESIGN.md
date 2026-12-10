@@ -197,6 +197,11 @@ application list uses compact rows; version-table rows are 44px tall. Main
 details use 16px padding on larger screens and 12px on mobile. Tables scroll
 horizontally when their columns exceed the available width.
 
+The app detail header responds to the width of its pane. When its title and
+controls cannot fit together, the controls and updated date move into a
+single overflow menu. The title stays on one line; when truncated, it can
+be activated to reveal its full text.
+
 ## Elevation & Depth
 
 Ordinary sections use tonal surfaces and dividers rather than shadows.
