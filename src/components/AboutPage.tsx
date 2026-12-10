@@ -36,6 +36,16 @@ const INFO_ROWS = [
 
 const CHANGELOG = [
   {
+    version: '3.5.0',
+    date: '2026-12-10',
+    changes: [
+      'Introduced a responsive WinUI-inspired navigation shell with updated Fluent theme tokens, synchronized browser and PWA colors, and title-bar styling.',
+      'Improved the app details header and mobile sidebar layout and behavior, and moved the navigation toggle into the shell.',
+      'Improved keyboard and screen-reader access for app navigation and search, and refined the shortcuts dialog, welcome dialog, page headings, and active navigation indicator.',
+      'Removed the app type filter and refreshed the design system documentation.',
+    ],
+  },
+  {
     version: '3.3.0',
     date: '2026-11-18',
     changes: [
