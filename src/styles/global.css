@@ -2161,6 +2161,7 @@ body.search-open #root {
 
   .sidebar--mobile.sidebar--closed {
     width: min(300px, 85vw);
+    max-width: min(300px, 85vw);
   }
 
   .main-content {
