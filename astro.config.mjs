@@ -12,9 +12,10 @@ export default defineConfig({
         name: 'Evergreen Web Workbench',
         short_name: 'Evergreen Workbench',
         description: 'Track the latest application versions via the Evergreen PowerShell module.',
-        theme_color: '#009485',
+        theme_color: '#0F7B6C',
         background_color: '#ffffff',
         display: 'standalone',
+        display_override: ['window-controls-overlay', 'standalone'],
         scope: '/workbench/',
         start_url: '/workbench/',
         icons: [

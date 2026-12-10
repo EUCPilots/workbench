@@ -24,7 +24,7 @@
   --scrollbar-thumb: #d1d1d1;
 
   /* Typography (consistent with Fluent UI defaults) */
-  --font-family-base: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-base: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-size-100: 10px;
   --font-size-200: 12px;
   --font-size-300: 14px;
@@ -44,12 +44,12 @@
   /* Radius */
   --radius-small: 2px;
   --radius-medium: 4px;
-  --radius-large: 6px;
+  --radius-large: 8px;
   --radius-xlarge: 8px;
   --radius-circular: 9999px;
 
   /* Motion */
-  --duration-fast: 150ms;
+  --duration-fast: 167ms;
   --duration-normal: 200ms;
   --duration-slower: 400ms;
   --easing-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
