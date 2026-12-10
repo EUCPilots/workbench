@@ -190,7 +190,7 @@
       "kind": "button",
       "description": "A compact search action that advertises its Ctrl K shortcut.",
       "html": "<button class=\"ds-search-trigger\"><span>Search</span><kbd>Ctrl K</kbd></button>",
-      "css": ".ds-search-trigger { display: flex; align-items: center; gap: 6px; min-width: 160px; height: 32px; padding: 0 10px 0 8px; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; cursor: pointer; } .ds-search-trigger:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }"
+      "css": ".ds-search-trigger { display: flex; align-items: center; gap: 6px; min-width: 160px; height: 32px; padding: 0 10px 0 8px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; cursor: pointer; } .ds-search-trigger:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }"
     }
   ],
   "narrative": {
@@ -212,7 +212,7 @@
       },
       {
         "name": "The Active State Rule",
-        "body": "Make the current app or navigation location clear with a filled or underlined Evergreen state, not color alone.",
+        "body": "Make the current app or navigation location clear with an Evergreen state, not color alone. The navigation indicator slides between tabs and respects reduced-motion preferences.",
         "section": "colors"
       },
       {

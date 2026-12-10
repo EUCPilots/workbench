@@ -248,7 +248,8 @@ keyboard focus treatment.
 
 The primary navigation is a compact icon rail that can expand to show labels.
 The selected tab has a neutral selected surface and a narrow Evergreen
-indicator. The application list uses a filled Evergreen selected row, with
+indicator that slides between tabs, with movement reduced when requested.
+The application list uses a filled Evergreen selected row, with
 favorite and recent-update indicators kept distinct.
 
 ### Version Table

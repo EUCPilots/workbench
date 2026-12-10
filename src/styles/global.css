@@ -169,7 +169,7 @@ a:hover {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 3px;
+  border-radius: var(--radius-circular);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--colorBrandBackground);
@@ -236,7 +236,7 @@ a:hover {
   gap: 6px;
   height: 32px;
   padding: 0 10px 0 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-medium);
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   background: rgba(255, 255, 255, 0.12) !important;
   color: var(--colorNeutralForegroundOnBrand) !important;
@@ -284,7 +284,7 @@ a:hover {
   width: 32px !important;
   min-width: 32px !important;
   padding: 0 !important;
-  border-radius: 6px !important;
+  border-radius: var(--radius-medium) !important;
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   background: rgba(255, 255, 255, 0.12) !important;
   color: var(--colorNeutralForegroundOnBrand) !important;
@@ -321,9 +321,13 @@ a:hover {
 
 /* Primary navigation */
 .primary-nav {
+  --primary-nav-item-height: 40px;
+  --primary-nav-gap: 2px;
+  --primary-nav-step: calc(var(--primary-nav-item-height) + var(--primary-nav-gap));
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--primary-nav-gap);
   width: 56px;
   flex-shrink: 0;
   padding: 8px 4px;
@@ -336,13 +340,35 @@ a:hover {
   width: 200px;
 }
 
+.primary-nav::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  z-index: 1;
+  width: 3px;
+  height: 20px;
+  border-radius: var(--radius-circular);
+  background: var(--colorBrandForeground1);
+  pointer-events: none;
+  transition: transform var(--duration-normal) var(--easing-ease-out-expo);
+}
+
+.primary-nav[data-active-tab="dashboard"]::before {
+  transform: translateY(var(--primary-nav-step));
+}
+
+.primary-nav[data-active-tab="about"]::before {
+  transform: translateY(calc(var(--primary-nav-step) + var(--primary-nav-step)));
+}
+
 .primary-nav__item {
   position: relative;
   flex-shrink: 0;
   justify-content: flex-start !important;
   width: 100%;
   min-width: 0 !important;
-  height: 40px;
+  height: var(--primary-nav-item-height);
   padding: 0 12px !important;
   border-radius: 4px !important;
   color: var(--colorNeutralForeground1) !important;
@@ -352,17 +378,6 @@ a:hover {
 .primary-nav__item--selected {
   background: var(--colorNeutralBackground1Selected) !important;
   font-weight: 600 !important;
-}
-
-.primary-nav__item--selected::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  width: 3px;
-  height: 20px;
-  border-radius: 3px;
-  background: var(--colorBrandForeground1);
 }
 
 .primary-nav__item .fui-Button__icon {
@@ -1288,7 +1303,7 @@ body.search-open #root {
   font-size: 11px;
   color: var(--colorNeutralForeground3);
   padding: 2px 4px;
-  border-radius: 3px;
+  border-radius: var(--radius-small);
   opacity: 0;
   transition: opacity var(--duration-fast), color var(--duration-fast);
   flex-shrink: 0;
@@ -1408,7 +1423,7 @@ body.search-open #root {
 .global-search-footer kbd {
   background: var(--colorNeutralBackground1);
   border: 1px solid var(--colorNeutralStroke2);
-  border-radius: 3px;
+  border-radius: var(--radius-small);
   padding: 0 4px;
   font-family: inherit;
   font-size: 11px;
@@ -1632,7 +1647,7 @@ body.search-open #root {
   color: var(--colorNeutralForeground3);
   background: var(--colorNeutralBackground2);
   border: 1px solid var(--colorNeutralStroke2);
-  border-radius: 10px;
+  border-radius: var(--radius-circular);
   padding: 1px 7px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -2031,7 +2046,7 @@ body.search-open #root {
     outline-offset: -1px;
   }
 
-  .primary-nav__item--selected::before {
+  .primary-nav::before {
     background: Highlight;
   }
 }

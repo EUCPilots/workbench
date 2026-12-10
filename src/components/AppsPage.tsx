@@ -504,6 +504,7 @@ export default function AppsPage({ base }: AppsPageProps) {
           ref={navRef}
           id="primary-navigation"
           className={`primary-nav${navExpanded ? ' primary-nav--expanded' : ''}${navOpen ? ' primary-nav--open' : ''}`}
+          data-active-tab={tab}
           aria-label="Main navigation"
           inert={isMobile && !navOpen}
         >
