@@ -1056,6 +1056,13 @@ a:hover {
   vertical-align: top;
 }
 
+.details-panel .version-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: inset 0 -1px var(--colorNeutralStroke2);
+}
+
 /* Sort button inside th */
 .th-sort-btn {
   display: flex;
