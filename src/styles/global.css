@@ -842,6 +842,7 @@ a:hover {
 
 .details-panel__body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 16px;
   display: flex;
@@ -1034,6 +1035,12 @@ a:hover {
   overflow-x: auto;
   border: 1px solid var(--colorNeutralStroke2);
   border-radius: var(--radius-large);
+}
+
+.details-panel__body > .table-wrapper {
+  flex: 0 1 auto;
+  min-height: min(8rem, 40vh);
+  overflow: auto;
 }
 
 .version-table {

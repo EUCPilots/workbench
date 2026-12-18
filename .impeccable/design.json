@@ -1,78 +1,548 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T12:29:59.000Z",
+  "generatedAt": "2026-12-18T23:10:38.196Z",
   "title": "Design System: Evergreen Workbench",
   "extensions": {
     "colorMeta": {
       "evergreen-shell": {
         "role": "primary",
         "displayName": "Evergreen Teal",
-        "canonical": "#0f7b6c"
+        "canonical": "#0f7b6c",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
       },
       "evergreen-shell-dark": {
         "role": "primary",
         "displayName": "Deep Evergreen",
-        "canonical": "#0b3d36"
+        "canonical": "#0b3d36",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
       },
       "evergreen-foreground": {
         "role": "primary",
         "displayName": "Evergreen Foreground",
-        "canonical": "#005d57"
+        "canonical": "#005d57",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
       },
       "evergreen-foreground-dark": {
         "role": "primary",
         "displayName": "Evergreen Foreground Dark",
-        "canonical": "#26b9a9"
+        "canonical": "#26b9a9",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
+      },
+      "evergreen-hover": {
+        "role": "primary",
+        "displayName": "Evergreen Hover",
+        "canonical": "#0c6a5d",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
+      },
+      "evergreen-hover-dark": {
+        "role": "primary",
+        "displayName": "Evergreen Hover Dark",
+        "canonical": "#12554b",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
+      },
+      "evergreen-pressed": {
+        "role": "primary",
+        "displayName": "Evergreen Pressed",
+        "canonical": "#09594f",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
+      },
+      "evergreen-pressed-dark": {
+        "role": "primary",
+        "displayName": "Evergreen Pressed Dark",
+        "canonical": "#17685b",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
       },
       "evergreen-tint": {
         "role": "primary",
         "displayName": "Evergreen Tint",
-        "canonical": "#d9f7f3"
+        "canonical": "#d9f7f3",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
       },
       "evergreen-tint-dark": {
         "role": "primary",
         "displayName": "Evergreen Deep Tint",
-        "canonical": "#011a18"
+        "canonical": "#011a18",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
+      },
+      "evergreen-portal-foreground": {
+        "role": "primary",
+        "displayName": "Evergreen Portal Foreground",
+        "canonical": "#00766f",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
+      },
+      "evergreen-portal-foreground-dark": {
+        "role": "primary",
+        "displayName": "Evergreen Portal Foreground Dark",
+        "canonical": "#4db8ad",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
+      },
+      "evergreen-portal-tint-dark": {
+        "role": "primary",
+        "displayName": "Evergreen Portal Tint Dark",
+        "canonical": "#0d2926",
+        "tonalRamp": [
+          "#010e0d",
+          "#012523",
+          "#01564d",
+          "#005d57",
+          "#26b9a9",
+          "#73dbce",
+          "#b3f2eb",
+          "#d9f7f3"
+        ]
       },
       "neutral-surface": {
         "role": "neutral",
         "displayName": "Light Primary Surface",
-        "canonical": "#ffffff"
-      },
-      "neutral-surface-dark": {
-        "role": "neutral",
-        "displayName": "Dark Primary Surface",
-        "canonical": "#292929"
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
       },
       "neutral-surface-secondary": {
         "role": "neutral",
         "displayName": "Light Secondary Surface",
-        "canonical": "#fafafa"
-      },
-      "neutral-surface-secondary-dark": {
-        "role": "neutral",
-        "displayName": "Dark Secondary Surface",
-        "canonical": "#1f1f1f"
+        "canonical": "#fafafa",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
       },
       "neutral-surface-tertiary": {
         "role": "neutral",
         "displayName": "Light Tertiary Surface",
-        "canonical": "#f5f5f5"
+        "canonical": "#f5f5f5",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-stroke": {
+        "role": "neutral",
+        "displayName": "Neutral Stroke",
+        "canonical": "#e0e0e0",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-foreground": {
+        "role": "neutral",
+        "displayName": "Neutral Foreground",
+        "canonical": "#242424",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-foreground-secondary": {
+        "role": "neutral",
+        "displayName": "Neutral Foreground Secondary",
+        "canonical": "#424242",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-foreground-tertiary": {
+        "role": "neutral",
+        "displayName": "Neutral Foreground Tertiary",
+        "canonical": "#616161",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-on-brand": {
+        "role": "neutral",
+        "displayName": "Neutral On Brand",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-surface-dark": {
+        "role": "neutral",
+        "displayName": "Dark Primary Surface",
+        "canonical": "#292929",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-surface-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Dark Secondary Surface",
+        "canonical": "#1f1f1f",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
       },
       "neutral-surface-tertiary-dark": {
         "role": "neutral",
         "displayName": "Dark Tertiary Surface",
-        "canonical": "#141414"
+        "canonical": "#141414",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-stroke-dark": {
+        "role": "neutral",
+        "displayName": "Neutral Stroke Dark",
+        "canonical": "#525252",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-foreground-dark": {
+        "role": "neutral",
+        "displayName": "Neutral Foreground Dark",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-foreground-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Neutral Foreground Secondary Dark",
+        "canonical": "#d6d6d6",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-foreground-tertiary-dark": {
+        "role": "neutral",
+        "displayName": "Neutral Foreground Tertiary Dark",
+        "canonical": "#adadad",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-portal-surface-dark": {
+        "role": "neutral",
+        "displayName": "Neutral Portal Surface Dark",
+        "canonical": "#1f1f1f",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-portal-surface-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Neutral Portal Surface Secondary Dark",
+        "canonical": "#292929",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-portal-surface-tertiary": {
+        "role": "neutral",
+        "displayName": "Neutral Portal Surface Tertiary",
+        "canonical": "#f0f0f0",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-portal-surface-tertiary-dark": {
+        "role": "neutral",
+        "displayName": "Neutral Portal Surface Tertiary Dark",
+        "canonical": "#333333",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "neutral-portal-stroke-dark": {
+        "role": "neutral",
+        "displayName": "Neutral Portal Stroke Dark",
+        "canonical": "#383838",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
       },
       "rss-amber": {
         "role": "tertiary",
         "displayName": "RSS Amber",
-        "canonical": "#C55A11"
+        "canonical": "#C55A11",
+        "tonalRamp": [
+          "oklch(15% 0.062 47.6)",
+          "oklch(26% 0.107 47.6)",
+          "oklch(38% 0.156 47.6)",
+          "oklch(50% 0.156 47.6)",
+          "oklch(62% 0.156 47.6)",
+          "oklch(74% 0.156 47.6)",
+          "oklch(85% 0.090 47.6)",
+          "oklch(95% 0.030 47.6)"
+        ]
+      },
+      "rss-amber-light": {
+        "role": "tertiary",
+        "displayName": "Rss Amber Light",
+        "canonical": "#FDF0E8",
+        "tonalRamp": [
+          "oklch(15% 0.007 54.0)",
+          "oklch(26% 0.012 54.0)",
+          "oklch(38% 0.018 54.0)",
+          "oklch(50% 0.018 54.0)",
+          "oklch(62% 0.018 54.0)",
+          "oklch(74% 0.018 54.0)",
+          "oklch(85% 0.010 54.0)",
+          "oklch(95% 0.003 54.0)"
+        ]
       },
       "rss-amber-dark": {
         "role": "tertiary",
         "displayName": "RSS Amber Dark",
-        "canonical": "#E07A3A"
+        "canonical": "#E07A3A",
+        "tonalRamp": [
+          "oklch(15% 0.058 49.9)",
+          "oklch(26% 0.101 49.9)",
+          "oklch(38% 0.148 49.9)",
+          "oklch(50% 0.148 49.9)",
+          "oklch(62% 0.148 49.9)",
+          "oklch(74% 0.148 49.9)",
+          "oklch(85% 0.085 49.9)",
+          "oklch(95% 0.028 49.9)"
+        ]
       }
     },
     "typographyMeta": {
@@ -121,6 +591,11 @@
         "name": "toast",
         "value": "0 8px 24px rgba(0, 0, 0, 0.12)",
         "purpose": "Lifts notifications above the current surface."
+      },
+      {
+        "name": "toast-dark",
+        "value": "0 8px 24px rgba(0, 0, 0, 0.38)",
+        "purpose": "Lifts notifications above dark surfaces."
       }
     ],
     "motion": [
@@ -143,6 +618,11 @@
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
         "purpose": "Emphasized search-modal entrance."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.45, 0, 0.55, 1)",
+        "purpose": "Shared ease-in-out curve for interface transitions."
       }
     ],
     "breakpoints": [
@@ -175,26 +655,63 @@
   },
   "components": [
     {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A compact primary action using the Evergreen control colors.",
+      "html": "<button class=\"ds-primary-button\">Export to CSV</button>",
+      "css": ".ds-primary-button { padding: 8px 12px; border: 1px solid transparent; border-radius: 4px; background: var(--colorBrandBackground, #0f7b6c); color: var(--colorNeutralForegroundOnBrand, #fff); font: 600 14px/20px 'Segoe UI', sans-serif; cursor: pointer; } .ds-primary-button:hover { background: var(--colorBrandBackgroundHover, #0c6a5d); } .ds-primary-button:active { background: var(--colorBrandBackgroundPressed, #09594f); } .ds-primary-button:focus-visible { outline: 2px solid var(--colorBrandForeground1, #005d57); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-base",
+      "description": "A compact neutral input for catalog and column search.",
+      "html": "<input class=\"ds-search-input\" type=\"search\" aria-label=\"Search apps\" placeholder=\"Search apps\">",
+      "css": ".ds-search-input { padding: 8px 12px; border: 1px solid var(--colorNeutralStroke2, #e0e0e0); border-radius: 4px; background: var(--colorNeutralBackground1, #fff); color: var(--colorNeutralForeground1, #242424); font: 14px/20px 'Segoe UI', sans-serif; } .ds-search-input:hover { border-color: var(--colorNeutralForeground3, #616161); } .ds-search-input:focus-visible { outline: 2px solid var(--colorBrandForeground1, #005d57); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Toggle",
+      "kind": "chip",
+      "description": "A compact labeled toggle for recent-update presets.",
+      "html": "<button class=\"ds-filter-toggle\" aria-pressed=\"true\">48 hours</button>",
+      "css": ".ds-filter-toggle { padding: 4px 8px; border: 1px solid var(--colorBrandBackground, #0f7b6c); border-radius: 4px; background: var(--colorBrandBackground, #0f7b6c); color: var(--colorNeutralForegroundOnBrand, #fff); font: 600 12px/16px 'Segoe UI', sans-serif; cursor: pointer; } .ds-filter-toggle:hover { background: var(--colorBrandBackgroundHover, #0c6a5d); } .ds-filter-toggle:focus-visible { outline: 2px solid var(--colorBrandForeground1, #005d57); outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "description": "A compact navigation item with a selected surface and Evergreen indicator.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><button class=\"ds-nav-item\" aria-current=\"page\">Apps</button></nav>",
+      "css": ".ds-nav { width: 200px; padding: 8px 4px; background: var(--colorNeutralBackground2, #fafafa); } .ds-nav-item { position: relative; width: 100%; height: 40px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--colorNeutralBackground1Selected, #ededed); color: var(--colorNeutralForeground1, #242424); font: 600 14px/20px 'Segoe UI', sans-serif; text-align: left; cursor: pointer; } .ds-nav-item::before { content: ''; position: absolute; left: 0; top: 10px; width: 3px; height: 20px; border-radius: 9999px; background: var(--colorBrandForeground1, #005d57); } .ds-nav-item:hover { background: var(--colorNeutralBackground1Hover, #f5f5f5); } .ds-nav-item:focus-visible { outline: 2px solid var(--colorBrandForeground1, #005d57); outline-offset: 2px; }"
+    },
+    {
+      "name": "Onboarding Panel",
+      "kind": "card",
+      "description": "A bordered, softly elevated introduction to the workbench.",
+      "html": "<section class=\"ds-onboarding\"><strong>Get started</strong><p>Search for an application to explore its versions.</p></section>",
+      "css": ".ds-onboarding { padding: 28px 24px; border: 1px solid var(--colorNeutralStroke2, #e0e0e0); border-radius: 8px; background: linear-gradient(180deg, var(--colorNeutralBackground1, #fff), var(--colorNeutralBackground2, #fafafa)); box-shadow: var(--shadow4, 0 2px 4px rgba(0,0,0,.14)); color: var(--colorNeutralForeground1, #242424); font: 14px/20px 'Segoe UI', sans-serif; } .ds-onboarding p { margin: 8px 0 0; color: var(--colorNeutralForeground3, #616161); }"
+    },
+    {
       "name": "Application List Item",
       "kind": "custom",
       "refersTo": "app-list-active",
       "description": "A compact catalog row with a filled Evergreen selected state.",
       "html": "<li class=\"ds-app-option ds-app-option--active\"><button aria-current=\"true\">1Password</button><button aria-label=\"Pin 1Password\">Pin</button></li>",
-      "css": ".ds-app-option { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 1px 6px; padding: 7px 12px 7px 16px; border-radius: 8px; color: var(--colorNeutralForeground1); font-size: 14px; line-height: 20px; transition: background 167ms; } .ds-app-option:hover { background: var(--colorBrandBackground2); } .ds-app-option--active { background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600; } .ds-app-option button { border: 0; background: transparent; color: inherit; font: inherit; }"
+      "css": ".ds-app-option { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 1px 6px; padding: 7px 12px 7px 16px; border-radius: 8px; color: var(--colorNeutralForeground1, #242424); font-size: 14px; line-height: 20px; transition: background 167ms; } .ds-app-option:hover { background: var(--colorBrandBackground2, #d9f7f3); } .ds-app-option--active { background: var(--colorBrandBackground, #0f7b6c); color: var(--colorNeutralForegroundOnBrand, #fff); font-weight: 600; } .ds-app-option--active:hover { background: var(--colorBrandBackgroundHover, #0c6a5d); } .ds-app-option button { border: 0; background: transparent; color: inherit; font: inherit; } .ds-app-option:focus-within { outline: 2px solid var(--colorNeutralForegroundOnBrand, #fff); outline-offset: -2px; }"
     },
     {
       "name": "Version Table",
       "kind": "custom",
-      "description": "A dense, horizontally scrollable table with quiet dividers.",
-      "html": "<div class=\"ds-version-table-wrap\"><table class=\"ds-version-table\"><thead><tr><th scope=\"col\">Version</th><th scope=\"col\">Type</th></tr></thead><tbody><tr><td>8.12.44</td><td>exe</td></tr></tbody></table></div>",
-      "css": ".ds-version-table-wrap { overflow-x: auto; border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; } .ds-version-table { width: 100%; border-collapse: collapse; font-size: 12px; } .ds-version-table th { padding: 8px 12px 4px; background: var(--colorNeutralBackground2); color: var(--colorNeutralForeground2); font-size: 14px; font-weight: 600; text-align: left; } .ds-version-table td { height: 44px; padding: 0 12px; border-bottom: 1px solid var(--colorNeutralStroke2); white-space: nowrap; } .ds-version-table tbody tr:hover td { background: var(--colorNeutralBackground1Hover); }"
+      "description": "A bounded version table with sticky headers and horizontal and vertical scrolling.",
+      "html": "<div class=\"ds-version-table-wrap\" tabindex=\"0\" aria-label=\"Version table\"><table class=\"ds-version-table\"><thead><tr><th scope=\"col\">Version</th><th scope=\"col\">Type</th></tr></thead><tbody><tr><td>8.12.44</td><td>exe</td></tr><tr><td>8.12.43</td><td>msi</td></tr><tr><td>8.12.42</td><td>exe</td></tr></tbody></table></div>",
+      "css": ".ds-version-table-wrap { max-height: 120px; overflow: auto; border: 1px solid var(--colorNeutralStroke2, #e0e0e0); border-radius: 8px; } .ds-version-table { width: 100%; border-collapse: collapse; font-size: 12px; } .ds-version-table th { position: sticky; top: 0; z-index: 1; padding: 8px 12px 4px; background: var(--colorNeutralBackground2, #fafafa); color: var(--colorNeutralForeground2, #424242); font-size: 14px; font-weight: 600; text-align: left; box-shadow: inset 0 -1px var(--colorNeutralStroke2, #e0e0e0); } .ds-version-table td { height: 44px; padding: 0 12px; border-bottom: 1px solid var(--colorNeutralStroke2, #e0e0e0); white-space: nowrap; } .ds-version-table tbody tr:hover td { background: var(--colorNeutralBackground1Hover, #f5f5f5); } .ds-version-table-wrap:focus-visible { outline: 2px solid var(--colorBrandForeground1, #005d57); outline-offset: 2px; }"
     },
     {
       "name": "Header Search Trigger",
       "kind": "button",
       "description": "A compact search action that advertises its Ctrl K shortcut.",
-      "html": "<button class=\"ds-search-trigger\"><span>Search</span><kbd>Ctrl K</kbd></button>",
-      "css": ".ds-search-trigger { display: flex; align-items: center; gap: 6px; min-width: 160px; height: 32px; padding: 0 10px 0 8px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; cursor: pointer; } .ds-search-trigger:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }"
+      "html": "<div class=\"ds-search-header\"><button class=\"ds-search-trigger\"><span>Search</span><kbd>Ctrl K</kbd></button></div>",
+      "css": ".ds-search-header { padding: 8px; background: var(--colorBrandBackground, #0f7b6c); } .ds-search-trigger { display: flex; align-items: center; gap: 6px; min-width: 160px; height: 32px; padding: 0 10px 0 8px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; cursor: pointer; } .ds-search-trigger:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); } .ds-search-trigger:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -216,7 +733,7 @@
       },
       {
         "name": "The Active State Rule",
-        "body": "Make the current app or navigation location clear with an Evergreen state, not color alone. The navigation indicator slides between tabs and respects reduced-motion preferences.",
+        "body": "Make the current app or navigation location clear with a filled or underlined Evergreen state, not color alone.",
         "section": "colors"
       },
       {
@@ -233,7 +750,7 @@
       "Do truncate long technical values when they cannot fit in their column."
     ],
     "donts": [
-      "Don't treat 14px as a minimum for every element; dense tables and metadata intentionally use smaller text.",
+      "Don't treat 14px as a minimum for every element; dense tables, metadata, and chart captions intentionally use smaller text.",
       "Don't add zebra striping to version rows; the current table uses dividers and hover feedback.",
       "Don't apply shadows to routine controls or every container; reserve elevation for the components that already use it.",
       "Don't rely on color alone for selected states or status.",
